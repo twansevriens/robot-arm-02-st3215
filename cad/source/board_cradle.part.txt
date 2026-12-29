@@ -1,0 +1,39 @@
+partdown 2
+part "Driver board cradle" {
+  material "PLA"
+  color "#e9e4da"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PETG"
+
+  param side: length = 8 in 6..8 "Board's middle, off the base's middle"
+  param out: length = 53 in 50..53.5 "Board's middle, out from the center"
+  param seat_height: length = 5.4 in 5..5.6 "Board above the base floor"
+  // It lies on the printed floor and turns the board, so the power jack faces the window.
+  // Caps fit over three of the floor's four posts and take its M2.5 screws
+  sketch cap_plan on xy(4) { caps = repeat(circle(d: 10.8), at: [[29, 45.5], [29, 68.5], [-29, 45.5]]) }
+  caps = extrude(cap_plan, 10)
+  // Rails outside the board's long edges. The end and ribs join them.
+  sketch rail_plan on xy(4) {
+    rails = rect(4, out + 15, center: [side + 17.4, out / 2 + 22.5]) + rect(4, out + 15, center: [side - 17.4, out / 2 + 22.5])
+    end = rect(38.8, 4, center: [side, out - 37])
+    ribs = repeat(rect(9, 5), at: [[side + 14.5, out + 29], [side + 14.5, out - 29], [side - 14.5, out + 29], [side - 14.5, out - 29]])
+    outline = rails + end + ribs
+  }
+  rails = extrude(rail_plan, 3)
+  // Low bars that pass under the board and leave its underside clear
+  sketch bar_plan on xy(4) { bars = rect(58, 8, center: [0, 45.5]) + rect(34.8, 5, center: [side, out + 29]) }
+  bars = extrude(bar_plan, 1.6)
+  // Seats under the board's four holes
+  sketch boss_plan on xy(4) { bosses = repeat(circle(d: 6), at: grid(center: [side, out], count: [2, 2], step: [23, 58])) }
+  bosses = extrude(boss_plan, seat_height)
+  board_holes = hole(place(origin: [0, 0, 4 + seat_height], z: [0, 0, 1], x: [1, 0, 0]), at: grid(center: [side, out], count: [2, 2], step: [23, 58]), d: 1.7)
+  // Room for the floor's posts, 0.35 clear all round
+  sketch post_plan on xy(12) { posts = repeat(circle(d: 7.2), at: [[29, 45.5], [29, 68.5], [-29, 45.5]]) }
+  post_room = cut(post_plan, depth: 9)
+  // Screw holes stop 0.3 short. That thin skin lets the caps print without supports, and the screw breaks it.
+  cap_holes = hole(place(origin: [0, 0, 14], z: [0, 0, 1], x: [1, 0, 0]), at: [[29, 45.5], [29, 68.5], [-29, 45.5]], d: 2.9, depth: 1.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [side, out, 4 + seat_height], z: [0, 0, 1], x: [0, -1, 0])
+  frame cap_screw_seats = axis(cap_holes, at: caps.top)
+  frame print_bed = place(origin: [0, 0, 4], z: [0, 0, -1], x: [1, 0, 0])
+}

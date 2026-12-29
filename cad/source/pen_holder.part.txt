@@ -1,0 +1,33 @@
+partdown 2
+part "Sliding pen holder" {
+  material "PLA"
+  color "#e8692c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // why: a round hole lets the six-sided barrel slide. Take the test strip's best hole.
+  param pen_hole: length = 8.7 in 8.4..9.2 "Pen hole"
+  param side: length = 35 in 35..35 "Pen's distance beside the arm"
+  // Square shank for the forearm's socket, like the other two tips
+  sketch shank_plan on yz(60) { shank = rect(10, 10, corner: 0.8) }
+  shank = extrude(shank_plan, 32)
+  // Web that carries the pen out past the front of the arm, clear of the elbow's cap
+  sketch web_plan on xz { web = path([88.4, -6.5], spline([[102, 2], [114, 9]]), line([114, side - 2]), line([74, side - 2]), line([74, 29.5]), line([88.4, 15.1])) }
+  web = extrude(web_plan, 11, both: true)
+  sketch sleeve_plan on yz(74) { sleeve = circle(r: 7, center: [0, side]) }
+  sleeve = extrude(sleeve_plan, 40)
+  // Window where the collar rides: 6 of travel, with a 45 degree roof so it prints without supports
+  sketch window_plan on xz { window = polygon([[104, 26.5], [91.7, 26.5], [74.2, 44], [104, 44]]) }
+  window = cut(window_plan)
+  bore = hole(sleeve.end, at: [0, side], d: pen_hole)
+  // Lead-ins, so a first layer that spreads can't pinch the pen
+  sketch mouth_plan on yz(114) { mouth = circle(d: pen_hole + 1.2, center: [0, side]) }
+  mouth = cut(mouth_plan, depth: 0.6)
+  // Opening that saves weight, pointed so its roof prints cleanly
+  sketch eye_plan on xz { eye = polygon([[108, 12], [108, 21], [102, 21], [97.5, 16.5], [102, 12]], corner: 1) }
+  eye = cut(eye_plan)
+  cross_hole = hole(shank.side(shank.top), at: [67, 0], d: 3.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rest = place(origin: [80, -7, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(sleeve.end, at: [0, 20])
+}

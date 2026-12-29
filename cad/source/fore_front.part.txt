@@ -1,0 +1,53 @@
+partdown 2
+part "Forearm, front half" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+
+  sketch plate_plan on xy {
+    hub = circle(r: 19)
+    neck = rect(42, 21, center: [21, 0])
+    flare = polygon([[24, -10.5], [24, 10.5], [34, 13], [34, -13]])
+    start = circle(r: 13.5, center: [42, 0])
+    nose = polygon([[42, -13.4], [88, -8], [88, 8], [42, 13.4]])
+    outline = round(hub + neck + flare + start + nose, 3)
+  }
+  plate = extrude(plate_plan, 25)
+  // The nose slopes in at 45 degrees, so it prints face down without supports
+  sketch nose_plan on xz { wedge = polygon([[74, 26], [89, 11], [89, 26]]) }
+  nose = cut(nose_plan)
+  bevel = chamfer(edges(plate.end, plate.sides), 1.5)
+  // The hub plate runs outside the servo; all between the two hub plates is open so the joint can fold.
+  sketch fold_plan on xz { half = polygon([[0, -1], [27, -1], [27, 13], [26.4, 15.6], [25, 17.3], [23, 18.2], [0, 18.2]]) }
+  fold = cut(fold_plan, axis: y)
+  // The metal horn drops into this seat, which centers the joint
+  sketch horn_plan on xy(18.7) { horn = circle(r: 10.15) }
+  horn_seat = cut(horn_plan, depth: 2)
+  // Open middle for the horn's own center screw; the cap's plug grips it from outside
+  center_hole = hole(plate.end, at: [0, 0], d: 6.6)
+  horn_screws = hole(plate.end, at: grid(center: [0, 0], count: [2, 2], step: [10, 10]), d: 3.3, counterbore_d: 6, counterbore_depth: 3.3)
+  // A tick each 10 degrees, longer each 30
+  sketch tick_plan on xy(25) {
+    tens = spin(turn(rect(2.6, 0.8, center: [17, 0]), 60 deg), count: 25, step: 10 deg)
+    thirties = spin(turn(rect(4.4, 1.1, center: [16.1, 0]), 60 deg), count: 9, step: 30 deg)
+  }
+  ticks = cut(tick_plan, depth: 0.6)
+  sketch hollow_plan on xy(21) { hollow = (circle(r: 10.8, center: [42, 0]) + polygon([[42, -10.7], [55, -9.2], [55, 9.2], [42, 10.7]])) - circle(r: 30) }
+  hollow = cut(hollow_plan, depth: 25)
+  sketch post_plan on xy { posts = repeat(circle(d: 8), at: [[38, 8], [38, -8], [54, 0]]) }
+  posts = extrude(post_plan, 22)
+  sketch post_hole_plan on xy(11) { holes = repeat(circle(d: 2.7), at: [[38, 8], [38, -8], [54, 0]]) }
+  post_holes = cut(post_hole_plan, depth: 12)
+  sketch window_plan on xy(30) { window = slot(from: [41, 0], to: [44.5, 0], width: 6.5) }
+  window = cut(window_plan, depth: 12)
+  // Square socket for the swappable tips
+  sketch socket_plan on xy(5.15) { socket = rect(40, 10.3, center: [79.7, 0]) }
+  socket = cut(socket_plan, depth: 10)
+  tool_screw = hole(plate.end, at: [67, 0], d: 3.4, counterbore_d: 6.4, counterbore_depth: 16)
+  frame core = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(plate.end, at: [0, 0])
+  frame horn_screw_seats = axis(horn_screws, at: horn_screws[0].counterbore_floor)
+  frame tool_screw_seat = axis(tool_screw, at: tool_screw.counterbore_floor)
+  frame print_bed = place(plate.end, at: [50, 0])
+}

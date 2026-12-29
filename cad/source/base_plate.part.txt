@@ -1,0 +1,29 @@
+partdown 2
+part "Base floor" {
+  param nut_across: length = 30.4 in 30..31.5 "Pocket across the nut's flats"
+  param nut_ring: length = 66 in 64..67 "Ballast ring radius"
+  material "PLA"
+  color "#e9e4da"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  sketch plan on xy { outline = circle(r: 86.6) }
+  floor = extrude(plan, 4)
+  // Hex cups that hold the ballast nuts low and near the rim. Fix each nut with a dab of glue.
+  sketch cup_plan on floor.top {
+    cups = spin(turn(move(ngon(6, across: nut_across + 4.8), by: [nut_ring, 0]), 148 deg), count: 7, step: 40.667 deg)
+    holes = spin(turn(move(ngon(6, across: nut_across), by: [nut_ring, 0]), 148 deg), count: 7, step: 40.667 deg)
+    outline = cups & circle(r: 86.4) - holes
+  }
+  cups = extrude(cup_plan, 9)
+  // Posts under the driver board's four holes
+  sketch post_plan on floor.near([0, 0, 4]) { posts = repeat(circle(d: 6.5), at: grid(center: [0, 57], count: [2, 2], step: [58, 23])) }
+  posts = extrude(post_plan, 8)
+  post_holes = hole(posts.near([29, 68.5, 12]), at: grid(center: [0, 57], count: [2, 2], step: [58, 23]), d: 2.1, depth: 7)
+  // Six screws from below hold the drum
+  rim_screws = hole(floor.bottom, at: [[80 * cos(168.33 deg), -80 * sin(168.33 deg)], [80 * cos(249.67 deg), -80 * sin(249.67 deg)], [80 * cos(290.33 deg), -80 * sin(290.33 deg)], [80 * cos(371.67 deg), -80 * sin(371.67 deg)], [80 * cos(57 deg), -80 * sin(57 deg)], [80 * cos(123 deg), -80 * sin(123 deg)]], d: 3.4, counterbore_d: 6.6, counterbore_depth: 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = spin(place(origin: [66 * cos(148 deg), 66 * sin(148 deg), 4], z: [0, 0, 1], x: [cos(148 deg), sin(148 deg), 0]), count: 7, step: 40.667 deg, about: z)
+  frame board = place(origin: [0, 57, 12], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim_seats = axis(rim_screws, at: rim_screws[0].counterbore_floor)
+  frame print_bed = place(floor.bottom, at: [0, 0])
+}

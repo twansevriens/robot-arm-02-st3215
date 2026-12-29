@@ -1,0 +1,24 @@
+partdown 2
+part "USB-C socket board" {
+  material "FR4" (density: 0.00185 g/mm3)
+  mass 2 g
+  color "#1b6170"
+  bought
+  designation "USB-C female socket on a small board, pads V, D-, D+ and G"
+  // rough: a standard socket's shell, with the board's length and pads read from a photo.
+  param width: length = 8.94 in 8..12 "Metal shell's width"
+  param thick: length = 3.26 in 2.4..5 "Metal shell's thickness"
+  param long: length = 14.5 in 13..19 "Mouth to the board's back edge"
+  // The mouth is at y = 0 and faces +Y. The shell lies on z = 0.
+  sketch shell_plan on xz { shell = rect(width, thick, center: [0, thick / 2], corner: 1.2) }
+  shell = extrude(shell_plan, 10)
+  sketch board_plan on xy(thick / 2 - 0.5) { board = rect(9.1, long - 7, center: [0, -(long + 7) / 2]) }
+  board = extrude(board_plan, 1)
+  sketch mouth_plan on xz(7) { mouth = rect(width - 0.6, thick - 0.7, center: [0, thick / 2], corner: 0.9) }
+  mouth = cut(mouth_plan, depth: 10)
+  sketch pad_plan on board.top { pads = rect(2, 2, center: [-3.4, 1.2 - long]) + rect(1.2, 2, center: [-0.95, 1.2 - long]) + rect(1.2, 2, center: [0.95, 1.2 - long]) + rect(2, 2, center: [3.4, 1.2 - long]) }
+  pads = extrude(pad_plan, 0.1)
+  color shell "#c5c8cc"
+  color pads "#d7d9dc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

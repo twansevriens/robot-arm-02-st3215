@@ -1,0 +1,13 @@
+partdown 2
+part "Pen refill" {
+  material "360 brass"
+  mass 1 g
+  color "#c9a24b"
+  bought
+  designation "D1 mini ballpoint refill, 2.35 x 67"
+  sketch plan on yz(73) { outline = circle(d: 2.35) }
+  tube_body = extrude(plan, 64.5)
+  sketch tip_plan on xz { half = polygon([[137.5, 0], [137.5, 1.17], [140, 0.4], [140, 0]]) }
+  tip = revolve(tip_plan, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

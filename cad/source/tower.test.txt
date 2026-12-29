@@ -1,0 +1,43 @@
+{
+ "title": "Tower at stall",
+ "format": "3.154",
+ "target": 2,
+ "body": "turntable",
+ "inputs": ["2940"],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1gzmf773778131468;axis=z;parts=1bfwa,1,0 4h9r5,3,2 7cde1,1,0 ac20g,1,1 cy8nq,1,0 czyni,55,16 davg3,1,0 egx40,1,0 fqvky,2,1 fz13m,1,0 gzcab,7,0 h1mze,1,0 imtxa,1,1 j3jzf,1,0 kkyqi,1,1 ko5cm,1,0 ksaho,1,0 qhine,1,0 qusya,1,0 yxkth,3,1 z65d1,1,0 zaeei,1,0;4h9r5:contact=-54,54,-12.4,-12.4,12.4,12.4 -54,54,-35.2,-20.2,10.2,19.4 56.7,94,56.7,64.8,58.2,94;ac20g:contact=-54,54,-54,54 -54,54,-54,54 56.7,94,56.7,56.7;czyni:contact=-54,54,-12.1,-2.1,2.9,12.1 -54,54,-30.9,-7.8,-0.9,29 56.7,94,56.7,68.1,71.1,94;fqvky:contact=-54,54,-15.7,15.7 -54,54,-27,-21.6 56.7,94,84.3,94;imtxa:contact=-54,54,-54,24.3 -54,54,-25,0 56.7,94,75.7,94;kkyqi:contact=-54,54,-54,18.6 -54,54,0,27 56.7,94,84.3,94;yxkth:contact=-54,54,-8.9,8.9 -54,54,15.9,26 56.7,94,83.5,88.4;czyni:material=1018 steel;2940=2940;#=hy6k3l",
+  "touches": "0=1;0:czyni=1;1=1;1:4h9r5=1",
+  "strength": "formed=",
+  "answer": "source=dgdtve03778131468;axis=z;solid=3765052512;strength=297223144;up=[0,0,1];asked=879133925;seconds=29"
+ },
+ "partBox": [
+  [-54,-54,56.7],
+  [54,54,94]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Horn screws",
+   "faces": [
+    "horn_screws flat [0,0,1] from [1.8,1.8,59.7] to [8.2,8.2,59.7] 0t7z-seke-57-tr4l-jrrh-@s8fg",
+    "horn_screws flat [0,0,1] from [1.8,-8.2,59.7] to [8.2,-1.8,59.7] 0t7z-em1k-57-88qk-my8q-@gzmm",
+    "horn_screws flat [0,0,1] from [-8.2,1.8,59.7] to [-1.8,8.2,59.7] 0t7z-bkrc-57-88qk-my8q-@18z1",
+    "horn_screws flat [0,0,1] from [-8.2,-8.2,59.7] to [-1.8,-1.8,59.7] 0t7z-lbb2-57-tr4l-jrrh-@m693"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shoulder stall",
+   "faces": [
+    "pocket flat [-1,0,0] from [12.6,-16,64.5] to [12.6,16,94] 0t7z-lpm3-91-@onhe",
+    "pocket flat [1,0,0] from [-12.6,-16,64.5] to [-12.6,16,94] 0t7z-lpm3-91-@nmld"
+   ],
+   "torque_Nmm": [0,2940,0],
+   "supports": false
+  }
+ ]
+}

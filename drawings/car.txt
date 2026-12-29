@@ -1,0 +1,27 @@
+# A car, drawn by a robot arm.
+# Everything is in millimetres. The first number is ACROSS, the second is UP.
+# The sheet is 90 across and 60 up. (0, 0) is the bottom left corner.
+#
+#   line    x y  x y  x y ...       straight lines from point to point
+#   box     x y  width height
+#   circle  x y  radius
+#   arc     x y  radius  from to    part of a circle, in degrees
+
+# 1. The body
+line    5 15   5 28   20 32   30 46   58 46   70 31   85 28   85 15   5 15
+
+# 2. The windows
+line   25 32   32 43   43 43   43 32   25 32
+line   46 32   46 43   57 43   65 32   46 32
+
+# 3. The wheels
+circle 23 14   8
+circle 67 14   8
+
+# 4. The hubcaps
+circle 23 14   3
+circle 67 14   3
+
+# 5. The headlight and the door handle
+circle 80 23   2
+line   48 27   54 27

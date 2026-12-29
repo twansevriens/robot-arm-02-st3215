@@ -1,0 +1,69 @@
+partdown 2
+part "Base drum with degree dial" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+
+  param deck_top: length = 56.5 in 56.2..56.7 "Top face, 0.2 under the turntable"
+  sketch outside on xz { half = polygon([[0, 0], [90, 0], [90, 48.5], [82, 56.5], [0, 56.5]]) }
+  drum = revolve(outside, axis: y)
+  sketch inside on xz { half = polygon([[0, -1], [87, -1], [87, 47.3], [81.8, 52.5], [0, 52.5]]) }
+  hollow = cut(inside, axis: y)
+  // Sleeve that takes the yaw servo's twist, so its four small screws do not have to
+  sketch sleeve_plan on xy(34) { sleeve = rect(30.4, 51.2, center: [0, -12.4], corner: 2) - rect(25.2, 45.9, center: [0, -12.45]) }
+  sleeve = extrude(sleeve_plan, 19)
+  // Ribs that carry the arm's tipping load from the servo out to the wall
+  sketch rib_plan on xy(42) {
+    spokes = stroke([[14, 12], [60, 60]], width: 2.6) + stroke([[-14, 12], [-60, 60]], width: 2.6) + stroke([[14, 0], [87.5, 0]], width: 2.6) + stroke([[-14, 0], [-87.5, 0]], width: 2.6) + stroke([[14, -36], [50, -71]], width: 2.6) + stroke([[-14, -36], [-50, -71]], width: 2.6) + stroke([[0, -37], [0, -87.5]], width: 2.6)
+    collar = circle(r: 27) - circle(r: 24)
+    outline = ((spokes + collar) & circle(r: 85.5)) - circle(r: 24) - rect(25.2, 45.9, center: [0, -12.45])
+  }
+  ribs = extrude(rib_plan, 10.6)
+  // Posts for the six screws that hold the floor
+  sketch post_plan on xy(4.3) { posts = repeat(circle(d: 11), at: [[80 * cos(168.33 deg), 80 * sin(168.33 deg)], [80 * cos(249.67 deg), 80 * sin(249.67 deg)], [80 * cos(290.33 deg), 80 * sin(290.33 deg)], [80 * cos(371.67 deg), 80 * sin(371.67 deg)], [80 * cos(57 deg), 80 * sin(57 deg)], [80 * cos(123 deg), 80 * sin(123 deg)]])
+    outline = posts & circle(r: 88.5) }
+  posts = extrude(post_plan, 43)
+  sketch post_top_plan on xy(46) { tops = repeat(circle(d: 11), at: [[80 * cos(168.33 deg), 80 * sin(168.33 deg)], [80 * cos(249.67 deg), 80 * sin(249.67 deg)], [80 * cos(290.33 deg), 80 * sin(290.33 deg)], [80 * cos(371.67 deg), 80 * sin(371.67 deg)], [80 * cos(57 deg), 80 * sin(57 deg)], [80 * cos(123 deg), 80 * sin(123 deg)]])
+    outline = tops & circle(r: 85.5) }
+  post_tops = extrude(post_top_plan, 6.9)
+  sketch post_hole_plan on xy(16) { holes = repeat(circle(d: 2.7), at: [[80 * cos(168.33 deg), 80 * sin(168.33 deg)], [80 * cos(249.67 deg), 80 * sin(249.67 deg)], [80 * cos(290.33 deg), 80 * sin(290.33 deg)], [80 * cos(371.67 deg), 80 * sin(371.67 deg)], [80 * cos(57 deg), 80 * sin(57 deg)], [80 * cos(123 deg), 80 * sin(123 deg)]]) }
+  post_holes = cut(post_hole_plan, depth: 13)
+  // The deck is thin over the servo, so M2x6 screws reach its case
+  sketch seat_plan on xy(53.9) { seat = rect(25.2, 45.9, center: [0, -12.45]) }
+  seat = cut(seat_plan, depth: 2)
+  // Room for the raised label on the servo's case
+  sketch label_plan on xy(55.2) { label = rect(14.8, 26.6, center: [0, -21.7]) }
+  label_room = cut(label_plan, depth: 2)
+  sketch horn_plan on xy(60) { horn = circle(r: 11.4) }
+  horn_hole = cut(horn_plan, depth: 10)
+  // Cable opening: the wires to the arm swing round in it as the base turns
+  sketch cable_plan on xy(60) { cable = (circle(r: 23.9) & rect(60, 60, center: [0, 16])) - rect(30.8, 60, center: [0, -16.6]) }
+  cable_opening = cut(cable_plan, depth: 10)
+  // Rounds the opening's corners and rims, so the moving cable has nothing sharp to rub on
+  cable_corners = fillet(edges(cable_opening.walls, cable_opening.walls), 1.5)
+  cable_rims = chamfer(edges(cable_opening.walls, drum), 0.8)
+  servo_screws = hole(place(origin: [0, 0, 56.5], z: [0, 0, 1], x: [1, 0, 0]), at: [[10.25, -8.3], [-10.25, -8.3], [10.25, -29], [-10.25, -29]], d: 2.4, depth: 4)
+  // Opening for the power plug and USB cable. It runs to the lower edge so it prints without a bridge.
+  sketch window_plan on xz(-70) { window = rect(72, 25, center: [0, 11.5], corner: [0, 0, 3, 3]) }
+  window = cut(window_plan, depth: 30)
+  // Yaw dial: a tick each 5 degrees over the arm's whole turn
+  sketch dial_plan on xy(56.5) {
+    fine = spin(turn(rect(4, 0.8, center: [59, 0]), -110 deg), count: 45, step: 5 deg)
+    tens = spin(turn(rect(7, 0.8, center: [60.5, 0]), -110 deg), count: 23, step: 10 deg)
+    thirties = spin(turn(rect(9.5, 1.2, center: [61.75, 0]), -90 deg), count: 7, step: 30 deg)
+    n90m = text("-90", height: 6, font: bold, at: [0, -75], align: center)
+    n60m = turn(text("-60", height: 6, font: bold, at: [0, -75], align: center), 30 deg)
+    n30m = turn(text("-30", height: 6, font: bold, at: [0, -75], align: center), 60 deg)
+    n0 = turn(text("0", height: 6, font: bold, at: [0, -75], align: center), 90 deg)
+    n30 = turn(text("30", height: 6, font: bold, at: [0, -75], align: center), 120 deg)
+    n60 = turn(text("60", height: 6, font: bold, at: [0, -75], align: center), 150 deg)
+    n90 = turn(text("90", height: 6, font: bold, at: [0, -75], align: center), 180 deg)
+  }
+  dial = cut(dial_plan, depth: 0.6)
+  frame floor_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, 0, 38], z: [0, 0, 1], x: [0, 1, 0])
+  frame servo_screw_seats = axis(servo_screws, at: drum.top)
+  frame yaw = place(origin: [0, 0, 56.7], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(drum.top, at: [70, 0])
+}

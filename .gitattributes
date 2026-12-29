@@ -1,0 +1,9 @@
+* text=auto
+*.step -text
+*.stl binary
+*.3mf binary
+*.FCStd binary
+*.png binary
+*.jpg binary
+*.pdf binary
+cad/source/** -text

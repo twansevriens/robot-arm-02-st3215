@@ -1,0 +1,15 @@
+partdown 2
+part "Stabilo Pen 68" {
+  material "PP" (density: 0.0009 g/mm3)
+  // rough: the mass is a guess. Barrel, length and tip-to-barrel were measured on the real pen.
+  mass 9 g
+  color "#2f6db3"
+  bought
+  designation "Stabilo Pen 68, without its cap"
+  // Hanging on its collar, the tip is at 143. Touching the paper lifts it to 140, halfway up its travel.
+  sketch barrel_plan on yz(-13) { barrel = ngon(6, across: 7.7) & circle(d: 8.2) }
+  barrel = extrude(barrel_plan, 136)
+  sketch nose_plan on xz { half = polygon([[122.5, 0], [122.5, 3.8], [126, 3.6], [138, 1.7], [138.2, 0.6], [142.6, 0.5], [143, 0.2], [143, 0]]) }
+  nose = revolve(nose_plan, axis: x)
+  frame seat = place(origin: [0, 0, -35], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,786 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and put the arm together",
+ "show": "build",
+ "format": "3.154",
+ "buy": [
+  {
+   "name": "{material} filament, warm white",
+   "parts": [
+    "base_plate.part",
+    "drum.part",
+    "turntable.part",
+    "upper_back.part",
+    "upper_front.part",
+    "fore_back.part",
+    "fore_front.part",
+    "pen_collar.part",
+    "pen_test.part",
+    "board_cradle.part",
+    "usb_holder.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, orange",
+   "parts": [
+    "cap.part",
+    "pointer.part",
+    "weight_eye.part",
+    "pen_holder.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "12 V DC power supply, 5 A or more",
+   "note": "5.5 x 2.1 mm plug, center positive. Buy a finished, certified one.",
+   "count": 1
+  },
+  {
+   "name": "Epoxy or gel super glue",
+   "note": "For the steel nuts.",
+   "count": 1
+  },
+  {
+   "name": "Self-adhesive rubber feet, about 10 mm",
+   "note": "They stop the base sliding.",
+   "count": 4
+  },
+  {
+   "name": "USB-A to USB-C data cable",
+   "note": "One to plug into the arm. Cut the other up for the wires inside the base: its USB-C plug must be under 26 mm long.",
+   "count": 2
+  },
+  {
+   "name": "Small zip ties",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "PH1 screwdriver, 100 mm shaft",
+  "PH0 screwdriver",
+  "Calipers",
+  "Computer or phone with Wi-Fi",
+  "Tweezers",
+  "Kitchen scale, for the weights you hang",
+  "Soldering iron and solder",
+  "Multimeter"
+ ],
+ "inputs": [
+  "base_plate.nut_across = 30.4 mm",
+  "board_cradle.out = 53 mm",
+  "upper_back.reach = 140 mm",
+  "turntable.shoulder = 100 mm",
+  "usb_holder.middle = -26 mm"
+ ],
+ "before": [
+  {
+   "title": "Check a servo before you print",
+   "note": "Measure one servo. The parts fit a 45.2 x 24.7 x 35 mm case and 20 mm round horns.\nPlug in a cable. There is room for a plug that stands up to 10 mm off the servo's back. If yours is taller, tell Claude first."
+  },
+  {
+   "title": "Print one hub cap first",
+   "note": "It should be {24.5 mm as length:1} across. If it's over 0.2 mm out, calibrate the flow before the big parts.\nThen press it into the first arm half you print. It should click in by hand."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "drum.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the drum, dial down",
+     "note": "Print it upside down so the dial comes out crisp.\nThen clear any strings from the servo opening.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Give each servo its own number",
+   "show": [
+    "board",
+    "yaw_servo"
+   ],
+   "do": "laptop",
+   "note": "New boards run software for SC servos. First, over USB, load the ST version with Waveshare's ESP32 download tool. Then unplug USB.\nEvery servo ships as ID 1, so connect one at a time.\nPower the board with 12 V. Join Wi-Fi ESP32_DEV, password 12345678, and open 192.168.4.1.\nUse Set New ID: 1 base, 2 shoulder, 3 elbow. Label each one. Unplug the power."
+  },
+  {
+   "title": "Fit both horns to each servo",
+   "show": [
+    "yaw_servo",
+    "shoulder_servo",
+    "elbow_servo"
+   ],
+   "note": "Push the toothed horn onto the output shaft, and the plain one onto the back.\nFix each with its center screw from the servo's bag.\nAny angle is fine. You set zero at the end."
+  },
+  {
+   "title": "Drop servo 1 into the drum",
+   "note": "Turn the drum upside down.\nSlide the servo in, output horn first, until it sits flat.\nIts long end points away from the big opening.",
+   "moves": [
+    {
+     "on": "drum",
+     "up": "-z"
+    },
+    {
+     "add": "yaw_servo",
+     "on": "drum",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw servo 1 in from above",
+   "note": "Turn the drum over while you hold the servo.\nUse four M2 x 6 screws. Stop when they're snug, since they bite into plastic.",
+   "moves": [
+    {
+     "on": "drum",
+     "up": "+z"
+    },
+    {
+     "add": "yaw_case_screws",
+     "on": "yaw_servo",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Glue the seven nuts in",
+   "note": "Put a dab of glue in each cup and press a nut in.\nThe {nuts.grams as mass} of steel is there to steady the arm, so don't leave any out.\nLet the glue set.",
+   "moves": [
+    {
+     "on": "floor",
+     "up": "+z"
+    },
+    {
+     "add": "nuts",
+     "on": "floor",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the cradle to the floor",
+   "note": "Fit its three caps over the floor's posts, with the open end toward the edge. The fourth post stays bare.\nPoke through the thin skin in each cap. Drive three of the driver board's own M2.5 screws in slowly, just until they're snug.",
+   "moves": [
+    {
+     "add": "board_cradle",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "cradle_screws",
+     "on": "board_cradle",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw the USB holder to the floor",
+   "note": "Fit it over the bare post, with its low foot against the cradle's side.\nDrive the board's fourth M2.5 screw down the hole, just until it's snug. It breaks through a thin skin first.",
+   "moves": [
+    {
+     "add": "usb_holder",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "usb_screw",
+     "on": "usb_holder",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Mount the driver board",
+   "note": "The power jack points out over the edge of the floor.\nFix the board with four spare M2 x 6 screws from the servo bags. Stop as soon as they're snug.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "board_cradle",
+     "from": "+z"
+    },
+    {
+     "add": "board_screws",
+     "on": "board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Wire the USB socket to the board",
+   "note": "Cut a USB cable about 12 cm from its USB-C plug. Strip the outer jacket back to the plug, so the four wires bend easily.\nSolder red to V, white to D-, green to D+ and black to G. Cover each joint.\nBefore you connect a computer, check with a multimeter that no two pads touch, and that each reaches the plug.\nPush the plug into the board's USB port.",
+   "moves": [
+    {
+     "add": "usb_socket",
+     "on": "usb_holder",
+     "from": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "white",
+      "green",
+      "black"
+     ],
+     "d": 1,
+     "ends": [
+      "solder",
+      "plug"
+     ],
+     "from": [
+      [
+       "usb_socket",
+       -3.4,
+       -13.8,
+       2.23
+      ],
+      [
+       "usb_socket",
+       3.4,
+       -13.8,
+       2.23
+      ]
+     ],
+     "to": [
+      "board",
+      20.2,
+      -15.65,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fix the USB socket in its holder",
+   "note": "Push the socket back against its stop, mouth level with the holder's outer end.\nHold it with a zip tie through the tunnel, over its metal shell. Then put epoxy or hot glue along both sides and behind it. Don't use runny super glue, since it creeps into the socket.\nOnce it's set, plug a cable in and out. Nothing should move.",
+   "show": [
+    "usb_holder",
+    "usb_socket"
+   ]
+  },
+  {
+   "title": "Plug servo 1 into the board",
+   "note": "Leave the power unplugged for all wiring.\nEither socket on the servo will do. The plugs fit one way only.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "blue"
+     ],
+     "d": 1.2,
+     "ends": "plug",
+     "from": [
+      "board",
+      -16,
+      -11,
+      9.2
+     ],
+     "to": [
+      [
+       "yaw_servo",
+       -14.1,
+       2.8000000000000003,
+       -19.4
+      ],
+      [
+       "yaw_servo",
+       -14.1,
+       7.6,
+       -19.4
+      ]
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "add": "yaw_plugs",
+     "on": "yaw_servo",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Feed a 30 cm cable up",
+   "note": "Plug it into servo 1's other socket.\nPass its free end up through the curved opening in the deck, behind the horn.",
+   "show": [
+    "yaw_servo",
+    "drum"
+   ],
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "blue"
+     ],
+     "d": 1.2,
+     "ends": "plug",
+     "from": [
+      [
+       "yaw_servo",
+       -14.1,
+       -7.6,
+       -19.4
+      ],
+      [
+       "yaw_servo",
+       -14.1,
+       -2.8000000000000003,
+       -19.4
+      ]
+     ],
+     "via": [
+      [
+       8,
+       -2,
+       14
+      ],
+      [
+       8,
+       16,
+       17
+      ],
+      [
+       4,
+       18.5,
+       35
+      ],
+      [
+       0,
+       18.5,
+       58
+      ],
+      [
+       0,
+       18.5,
+       66
+      ]
+     ],
+     "to": [
+      [
+       "shoulder_servo",
+       -14.1,
+       2.8000000000000003,
+       -19.4
+      ],
+      [
+       "shoulder_servo",
+       -14.1,
+       7.6,
+       -19.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Close the base",
+   "note": "Unplug the power. Lower the drum so its big opening is around the power jack, and lead any USB cable out there. Check that no wire is pinched.\nDrive six M3 x 10 screws from below. Then stick on the rubber feet.",
+   "moves": [
+    {
+     "add": "floor",
+     "on": "drum",
+     "from": "-z"
+    },
+    {
+     "on": "drum",
+     "up": "-z"
+    },
+    {
+     "add": "floor_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the turntable to the horn",
+   "note": "First thread the cable up through the slot in the tower.\nTurn the horn until its four holes line up. Drive four M3 x 6 screws down inside the tower.\nIt should turn by hand without rubbing.",
+   "moves": [
+    {
+     "on": "drum",
+     "up": "+z"
+    },
+    {
+     "add": "turntable",
+     "on": "yaw_servo",
+     "from": "+z"
+    },
+    {
+     "add": "yaw_horn_screws",
+     "on": "turntable",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Lower servo 2 into the tower",
+   "note": "The output horn faces the front, the side with two screw holes and the thin line.\nPlug the cable from the base in through the open slot behind.\nLeave a loose loop under the turntable, so it can swing 110° each way.",
+   "moves": [
+    {
+     "add": "shoulder_servo",
+     "on": "turntable",
+     "from": "+z"
+    },
+    {
+     "add": "shoulder_plugs",
+     "on": "shoulder_servo",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Screw servo 2 to the tower",
+   "note": "Two M2 x 6 screws in front, and two behind.",
+   "moves": [
+    {
+     "add": "shoulder_case_front",
+     "on": "shoulder_servo",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "shoulder_case_back",
+     "on": "shoulder_servo",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Set servo 3 in the upper arm",
+   "note": "Lay the back half on the table, open side up.\nLower the servo in, output horn up. Fix it with two M2 x 6 screws from behind.\nPlug the last 30 cm cable into servo 3. Lead it through the slot into the hollow, and out of the long window at the back.",
+   "moves": [
+    {
+     "on": "upper_back",
+     "up": "-y"
+    },
+    {
+     "add": "elbow_servo",
+     "on": "upper_back",
+     "from": "-y"
+    },
+    {
+     "add": "elbow_case_back",
+     "on": "elbow_servo",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "elbow_plugs",
+     "on": "elbow_servo",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Join it to the shoulder",
+   "note": "Hold the back half against servo 2's plain horn.\nTurn the horn until the holes line up, and drive four M3 x 12 screws from behind.\nPlug servo 3's cable into servo 2, with a loose loop behind the arm.",
+   "moves": [
+    {
+     "add": "upper_back",
+     "on": "shoulder_servo",
+     "from": "+y"
+    },
+    {
+     "add": "shoulder_horn_back",
+     "on": "upper_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "blue"
+     ],
+     "d": 1.2,
+     "ends": "plug",
+     "from": [
+      [
+       "shoulder_servo",
+       -14.1,
+       -7.6,
+       -19.4
+      ],
+      [
+       "shoulder_servo",
+       -14.1,
+       -2.8000000000000003,
+       -19.4
+      ]
+     ],
+     "to": [
+      [
+       "elbow_servo",
+       -14.1,
+       2.8000000000000003,
+       -19.4
+      ],
+      [
+       "elbow_servo",
+       -14.1,
+       7.6,
+       -19.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Add the upper arm's front",
+   "note": "Seat it on the front horn. Tuck the cable into the hollow, clear of the posts.\nDrive four M3 x 6 screws into the horn, then four M3 x 16 from behind to join the halves.\nLast, two M2 x 6 into servo 3.",
+   "moves": [
+    {
+     "add": "upper_front",
+     "on": "upper_back",
+     "from": "-y"
+    },
+    {
+     "add": "shoulder_horn_front",
+     "on": "upper_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "upper_join",
+     "on": "upper_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "elbow_case_front",
+     "on": "elbow_servo",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Swing the shoulder by hand",
+   "note": "With the power off, move the arm slowly to 105° each way.\nThe cable must neither pull tight nor get caught. If it does, pull a little more slack through.",
+   "show": [
+    "upper_front",
+    "shoulder_servo"
+   ]
+  },
+  {
+   "title": "Add the forearm's back half",
+   "note": "Hold it against servo 3's plain horn and line up the holes.\nDrive four M3 x 12 screws from behind.",
+   "moves": [
+    {
+     "add": "fore_back",
+     "on": "elbow_servo",
+     "from": "+y"
+    },
+    {
+     "add": "elbow_horn_back",
+     "on": "fore_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Add the forearm's front half",
+   "note": "Seat it on the front horn. Drive four M3 x 6 screws into the horn, then three M3 x 16 from behind.",
+   "moves": [
+    {
+     "add": "fore_front",
+     "on": "fore_back",
+     "from": "-y"
+    },
+    {
+     "add": "elbow_horn_front",
+     "on": "fore_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "fore_join",
+     "on": "fore_back",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Push the refill into the pointer",
+   "note": "Slide it in until it stops. The split nose springs open and holds it, with 6 mm sticking out.\nIts ball should be 140 mm from the elbow's center, which is the length your equations use.\nIf it's loose, wrap it in a turn of tape.",
+   "moves": [
+    {
+     "on": "pointer"
+    },
+    {
+     "add": "refill",
+     "on": "pointer",
+     "from": [
+      0.94,
+      0,
+      0.342
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Slide the pointer in",
+   "note": "Push it in until the cross holes line up, and fix it with the M3 x 20 screw.",
+   "moves": [
+    {
+     "add": "pointer",
+     "on": "fore_front",
+     "from": [
+      0.94,
+      0,
+      0.342
+     ]
+    },
+    {
+     "add": "tool_screw",
+     "on": "fore_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Press the two caps on",
+   "note": "Their line points along the link.\nTo take one off, lift its edge with a thin blade. If one is loose, use a dot of glue.",
+   "moves": [
+    {
+     "add": "shoulder_cap",
+     "on": "upper_front",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "elbow_cap",
+     "on": "fore_front",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Set zero with the arm upright",
+   "note": "Power off, set the arrow to 0 and both links straight up, with the ticks on their lines. Keep hold of the arm and plug in 12 V.\nOn the web page, press Release, straighten the arm, then Set Middle Position for each ID.\nUpright now reads 2048 on every servo.",
+   "do": "laptop",
+   "show": [
+    "upper_front",
+    "fore_front",
+    "turntable"
+   ]
+  },
+  {
+   "title": "Make the first moves slowly",
+   "note": "Clamp or hold the base. Keep hands, hair and faces out of reach, and the plug where you can pull it.\nThe arm drops when power or torque goes off, so support it first.\nTry 5° at low speed, one joint at a time. Stay within ±110° base, ±105° shoulder, ±115° elbow.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Swap tips to feel the forces",
+   "note": "Undo the cross screw and fit the eyelet tip. Its hole is also 140 mm from the elbow.\nHang a small bag from it and start at 50 g. With the arm stretched out level, stay under 200 g. Compare each servo's load reading with your torque sum.",
+   "moves": [
+    {
+     "add": "weight_eye",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Try your pen in the test strip",
+   "note": "Print the strip, let it cool, and take the pen's cap off.\nThe right hole lets the pen drop through by its own weight with the least wobble.\nOne dot is 8.5 mm, two dots 8.7, three dots 8.9. The holder is drawn for two dots, so if another is better, change its Pen hole size before you print it.",
+   "moves": [
+    {
+     "add": "pen_test",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put the pen in its holder",
+   "note": "Print the holder standing on its front ring, with a brim.\nWith the collar in the holder's window, ears out, push the pen through from the end nearest the elbow.\nRest the collar on the front ring, with 29 mm of pen sticking out.\nTighten the M3 x 12 screw just until the pen can't slip in the collar. The pen should still slide 6 mm up and drop back by itself.",
+   "moves": [
+    {
+     "on": "pen_holder"
+    },
+    {
+     "add": "pen_collar",
+     "on": "pen_holder",
+     "from": "-y"
+    },
+    {
+     "add": "pen",
+     "on": "pen_holder",
+     "from": "-x"
+    },
+    {
+     "add": "collar_screw",
+     "on": "pen_collar",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the pen to the arm",
+   "note": "Support the arm and unplug the power. Undo the cross screw, take out the pointer, and slide the holder in with the pen in front, over the elbow's cap.\nPut the cross screw back.\nThe pen draws 35 mm to the side of the arm's middle, so your equations need that offset.\nIt touches the paper at the same height as the pointer, with 3 mm of slide left each way.",
+   "moves": [
+    {
+     "add": "pen_holder",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  }
+ ]
+}

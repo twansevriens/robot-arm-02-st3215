@@ -1,0 +1,25 @@
+partdown 2
+part "Pen test strip" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "PETG"
+
+  // Three holes to try the pen in before printing the holder: one, two or three dots
+  param tight: length = 8.5 "One dot"
+  param usual: length = 8.7 "Two dots"
+  param loose: length = 8.9 "Three dots"
+  sketch plan on xy {
+    bar = slot(from: [-12.5, 0], to: [12.5, 0], width: 13.5)
+    tabs = rect(38, 6, center: [0, -8], corner: 1)
+    outline = bar + tabs
+  }
+  strip = extrude(plan, 10)
+  holes = hole(strip.top, at: [[-12.5, 0]], d: tight)
+  holes_2 = hole(strip.top, at: [[0, 0]], d: usual)
+  holes_3 = hole(strip.top, at: [[12.5, 0]], d: loose)
+  sketch dot_plan on strip.top { dots = repeat(circle(d: 1.6), at: [[-12.5, -8.8], [-1.5, -8.8], [1.5, -8.8], [9.5, -8.8], [12.5, -8.8], [15.5, -8.8]]) }
+  dots = cut(dot_plan, depth: 0.8)
+  frame foot = place(strip.bottom, at: [0, 0])
+  frame print_bed = place(strip.bottom, at: [0, 0])
+}

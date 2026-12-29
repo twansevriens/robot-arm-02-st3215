@@ -1,0 +1,8 @@
+armenv/
+__pycache__/
+*.pyc
+# Belongs to one particular arm; made by "arm_lab.py tune"
+arm_tune.json
+# FreeCAD backups
+*.FCBak
+*.FCStd1

@@ -1,0 +1,24 @@
+partdown 2
+part "Pointer tip" {
+  material "PLA"
+  color "#e8692c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  param refill_d: length = 2.35 in 2.2..2.8 "Pen refill diameter"
+  sketch shank_plan on yz(60) { shank = rect(10, 10, corner: 0.8) }
+  shank = extrude(shank_plan, 28)
+  sketch cone_plan on xz { half = path([88, 0], line([88, 7.6]), line([90, 7.6]), spline([[105, 5.6], [120, 3.6], [134, 2.3]]), line([134, 0])) }
+  cone = revolve(cone_plan, axis: x)
+  // A D1 mini ballpoint refill, 67 mm long, slides in until it stops. Its ball is the arm's reference point.
+  sketch bore_plan on yz(126) { bore = circle(d: refill_d + 0.35) }
+  bore = cut(bore_plan, depth: 53)
+  // Split nose: a throat 0.15 tighter than the refill springs open and holds it
+  sketch throat_plan on yz(135) { throat = circle(d: refill_d - 0.15) }
+  throat = cut(throat_plan, depth: 10)
+  sketch slit_plan on yz(135) { slit = rect(20, 0.8) }
+  slit = cut(slit_plan, depth: 23)
+  cross_hole = hole(shank.side(top), at: [67, 0], d: 3.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shank.start, at: [0, 0])
+}

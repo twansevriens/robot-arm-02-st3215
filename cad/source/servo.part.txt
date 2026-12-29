@@ -1,0 +1,13 @@
+partdown 2
+part "ST3215 servo with both horns" {
+  material "PA6-GF" (density: 0.0015 g/mm3)
+  mass 55 g
+  color "#2b2d31"
+  bought
+  designation "Waveshare ST3215, 12 V, 30 kg.cm, with both horns and screws"
+  // why: the origin is on the output shaft, midway through the case, so frames match the joint axis.
+  body = import("servo_st3215.step", origin: [12.5, 0, 0])
+  color body.near([7, 7, 18.7]) "#b9bcc0"
+  color body.near([7, 7, -17.7]) "#b9bcc0"
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

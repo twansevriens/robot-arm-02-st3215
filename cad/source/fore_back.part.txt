@@ -1,0 +1,51 @@
+partdown 2
+part "Forearm, back half" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+
+  // why: the hub and neck are slim so they pass beside the servo plugs through the whole swing.
+  sketch plate_plan on xy {
+    hub = circle(r: 11)
+    neck = rect(42, 11.8, center: [21, 0])
+    flare = polygon([[24, -5.9], [24, 5.9], [36, 13], [36, -13]])
+    start = circle(r: 13.5, center: [42, 0])
+    nose = polygon([[42, -13.4], [88, -8], [88, 8], [42, 13.4]])
+    outline = round(neck + flare + start + nose, 3) + hub
+  }
+  plate = extrude(plate_plan, 27, down: true)
+  // The nose slopes in at 45 degrees, so it prints face down without supports
+  sketch nose_plan on xz { wedge = polygon([[72, -28], [89, -11], [89, -28]]) }
+  nose = cut(nose_plan)
+  bevel = chamfer(edges(plate.end, plate.sides), 1.5)
+  sketch fold_plan on xz { half = polygon([[0, 1], [27, 1], [27, -19.5], [23.5, -23], [0, -23]]) }
+  fold = cut(fold_plan, axis: y)
+  // Boss that reaches the idler horn, leaving 5 mm beside it for the servo plugs
+  sketch boss_plan on xy(-23.5) { boss = circle(r: 10.8) }
+  boss = extrude(boss_plan, 5.8)
+  hub_room = hole(boss.end, at: [0, 0], d: 8.8, depth: 4)
+  horn_screws = hole(plate.end, at: grid(center: [0, 0], count: [2, 2], step: [10, 10]), d: 3.3)
+  // Way out for wires, if you add a gripper or sensor later
+  sketch exit_plan on yz(35) { exit = rect(9, 13, center: [0, -14.5], corner: 2) }
+  wire_exit = cut(exit_plan, depth: 13)
+  sketch hollow_plan on xy { hollow = (circle(r: 10.8, center: [42, 0]) + polygon([[42, -10.7], [55, -9.2], [55, 9.2], [42, 10.7]])) - circle(r: 30) }
+  hollow = cut(hollow_plan, depth: 23)
+  sketch post_plan on xy { posts = repeat(circle(d: 9.4), at: [[38, 8], [38, -8], [54, 0]]) & (circle(r: 12, center: [42, 0]) + rect(20, 18, center: [54, 0])) }
+  posts = extrude(post_plan, 24, down: true)
+  join_screws = hole(plate.end, at: [[38, -8], [38, 8], [54, 0]], d: 3.4, counterbore_d: 6.4, counterbore_depth: 20)
+  sketch window_plan on xy(-20) { window = slot(from: [41, 0], to: [44.5, 0], width: 6.5) }
+  window = cut(window_plan, depth: 12)
+  // Square socket for the swappable tips
+  sketch socket_plan on xy { socket = rect(40, 10.3, center: [79.7, 0]) }
+  socket = cut(socket_plan, depth: 5.15)
+  // The tip's cross screw bites here
+  sketch bite_plan on xy { bite = circle(d: 2.7, center: [67, 0]) }
+  bite = cut(bite_plan, depth: 14)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame core = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_screw_seats = axis(horn_screws, at: plate.end)
+  frame tool = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame join_screw_seats = axis(join_screws, at: join_screws[0].counterbore_floor)
+  frame print_bed = place(plate.end, at: [50, 0])
+}

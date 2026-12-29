@@ -1,0 +1,51 @@
+partdown 2
+part "Turntable and shoulder tower" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PETG"
+
+  param shoulder: length = 100 in 100..100 "Shoulder axis above the table"
+  sketch disc_plan on xy(56.7) { outline = circle(r: 54) }
+  disc = extrude(disc_plan, 4.3)
+  sketch tower_plan on xy(61) { outline = rect(31.6, 52, center: [0, 1], corner: 4) }
+  tower = extrude(tower_plan, 18.5)
+  foot = fillet(edges(disc.top, tower, concave), 3)
+  rim = chamfer(edges(disc.top, disc.sides, convex), 1.2)
+  // Cheeks that hug the servo's narrow sides and take the shoulder's twist
+  sketch cheek_plan on yz(-15.8) { cheek = polygon([[-15, 78], [15, 78], [15, 84], [9, 94], [-9, 94], [-15, 84]], corner: 2) }
+  cheek = extrude(cheek_plan, 31.6)
+  sketch pocket_plan on xy(100) { pocket = rect(25.2, 32) }
+  pocket = cut(pocket_plan, depth: 35.5)
+  // Room for the raised label on the servo's case
+  sketch label_plan on xy(100) { label = rect(14.8, 4, center: [0, -15.35]) }
+  label_room = cut(label_plan, depth: 35.5)
+  // Open slot behind the servo plugs, so plugs up to 10 long stand clear. The wires go down through the disc.
+  sketch plug_plan on xy(100) { plugs = rect(19.2, 14, center: [0, 22]) }
+  plug_room = cut(plug_plan, depth: 29.95)
+  sketch wire_plan on xy(100) { wires = rect(12, 7, center: [0, 18.5]) }
+  wire_way = cut(wire_plan, depth: 38)
+  sketch wire_hole_plan on xy(63) { wire_hole = rect(12, 5.3, center: [0, 19.35]) }
+  wire_hole = cut(wire_hole_plan, depth: 10)
+  horn_screws = hole(place(origin: [0, 0, 64.5], z: [0, 0, 1], x: [1, 0, 0]), at: grid(center: [0, 0], count: [2, 2], step: [10, 10]), d: 3.3, counterbore_d: 6.4, counterbore_depth: 4.8)
+  // Clears the head of the horn's center screw
+  hub_room = hole(disc.bottom, at: [0, 0], d: 7, depth: 3.2)
+  // Clears the heads of the yaw servo's case screws as the table turns
+  sketch groove_plan on disc.bottom { grooves = (circle(r: 15.4) - circle(r: 11.1)) + (circle(r: 33.2) - circle(r: 28.4)) }
+  grooves = cut(groove_plan, depth: 2)
+  front_screws = hole(place(origin: [0, -25, 71], z: [0, -1, 0], x: [1, 0, 0]), at: [[-10.25, 0], [10.25, 0]], d: 2.4, depth: 9.5, counterbore_d: 4.6, counterbore_depth: 6.5)
+  back_screws = hole(place(origin: [0, 27, 67.2], z: [0, 1, 0], x: [1, 0, 0]), at: [[-10.25, 0], [10.25, 0]], d: 2.4, depth: 11.5, counterbore_d: 4.2, counterbore_depth: 8.5)
+  // Line that the shoulder's ticks are read against
+  sketch index_plan on xz(25) { line = rect(1.2, 6, center: [0, 76.6]) }
+  index = cut(index_plan, depth: 0.8)
+  // Arrow that points at the yaw dial
+  sketch arrow_plan on disc.top { arrow = polygon([[51.5, 0], [42, 4.5], [42, -4.5]]) }
+  arrow = cut(arrow_plan, depth: 0.8)
+  frame yaw = place(origin: [0, 0, 56.7], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder_axis = place(origin: [0, 0, 100], z: [0, 1, 0], x: [0, 0, 1])
+  frame servo = place(origin: [0, 0, 100], z: [0, -1, 0], x: [0, 0, 1])
+  frame horn_screw_seats = axis(horn_screws, at: horn_screws[0].counterbore_floor)
+  frame front_screw_seats = axis(front_screws, at: front_screws[0].counterbore_floor)
+  frame back_screw_seats = axis(back_screws, at: back_screws[0].counterbore_floor)
+  frame print_bed = place(disc.bottom, at: [40, 0])
+}

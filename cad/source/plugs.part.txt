@@ -1,0 +1,15 @@
+partdown 2
+part "Servo cable plugs" {
+  material "PA66" (density: 0.00114 g/mm3)
+  mass 3 g
+  color "#f1efe9"
+  bought
+  designation "5264 3-pin servo cable, 300 mm"
+  // rough: the plug's size is a generous guess, 10 mm long, to prove the room around it. The wires are left out.
+  sketch plan on xy(-15.95) { a = rect(4.9, 7.5, center: [-14.05, 5.2])
+    b = rect(4.9, 7.5, center: [-14.05, -5.2])
+    pins = repeat(circle(d: 2.2), at: [[-14.05, 2.8], [-14.05, 5.2], [-14.05, 7.6], [-14.05, -2.8], [-14.05, -5.2], [-14.05, -7.6]])
+    outline = a + b - pins }
+  plugs = extrude(plan, 10, down: true)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

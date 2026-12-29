@@ -1,0 +1,26 @@
+partdown 2
+part "Pen collar" {
+  material "PLA"
+  color "#f1ece2"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // Clamps the pen and rides in the holder's window, so the pen can lift but can't fall out
+  param bore_d: length = 8.4 in 8.2..8.8 "Hole before clamping"
+  sketch plan on yz(96) {
+    ring = circle(r: 6.8, center: [0, 35])
+    ears = rect(12.2, 8.5, center: [-0.5, 44.25], corner: 1)
+    root = rect(12.2, 5, center: [-0.5, 39])
+    gap = rect(1.2, 16, center: [0, 43])
+    pen = circle(d: bore_d, center: [0, 35])
+    outline = ring + ears + (root & circle(r: 8.4, center: [0, 35])) - gap - pen
+  }
+  collar = extrude(plan, 8)
+  sketch clear_plan on xz { clear = circle(d: 3.4, center: [100, 44.8]) }
+  clear = cut(clear_plan, depth: 10)
+  sketch bite_plan on xz(8) { bite = circle(d: 2.7, center: [100, 44.8]) }
+  bite = cut(bite_plan, depth: 8.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [100, 5.6, 44.8], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(collar.end, at: [0, 38])
+}

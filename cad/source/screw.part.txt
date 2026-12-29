@@ -1,0 +1,17 @@
+partdown 2
+part "Screw" {
+  param d: length = 3 in 2..4 "Thread size"
+  param length: length = 6 in 4..30 "Length under the head"
+  material "1018 steel"
+  color "#9a9da2"
+  bought
+  designation "Pan head M{d} x {length}"
+  sketch shank_plan on xy { outline = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { outline = circle(d: d * 1.85) }
+  head = extrude(head_plan, d * 0.65)
+  // Cross recess that the driver turns
+  sketch recess_plan on head.top { bars = rect(d, d * 0.22) + rect(d * 0.22, d) }
+  recess = cut(recess_plan, depth: d * 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

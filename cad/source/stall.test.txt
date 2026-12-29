@@ -1,0 +1,44 @@
+{
+ "title": "Shoulder at stall",
+ "format": "3.154",
+ "target": 2,
+ "body": "upper_front",
+ "inputs": [
+  "2940 / 104.6"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1gzmf773778131468;axis=z;parts=153p1,1,1 1bfwa,1,0 4h9r5,3,2 7cde1,1,0 ac20g,1,1 cy8nq,1,1 czyni,55,12 davg3,1,0 egx40,1,0 fqvky,2,2 fz13m,1,1 gzcab,7,0 h1mze,1,0 j3jzf,1,0 kkyqi,1,1 ko5cm,1,0 ksaho,1,0 qhine,1,0 qusya,1,0 yxkth,3,0 z65d1,1,0 zaeei,1,0;153p1:contact=-18.9,133,-18.9,12.8 -19,19,-19,19 0,25,0,25;4h9r5:contact=-18.9,133,-18.9,104.8,13.8,133 -19,19,-15.1,-12.4,12.4,19 0,25,0,0,20.2,20.2;ac20g:contact=-18.9,133,-18.9,-10.1 -19,19,-19,19 0,25,0,25;cy8nq:contact=-18.9,133,121,133 -19,19,-19,19 0,25,0,25;czyni:contact=-18.9,133,-7.8,60,64.5,133 -19,19,-12.1,-2.6,2.6,12.1 0,25,0,9.9,18.1,23.7;fqvky:contact=-18.9,133,-12.3,127.8,12.3,133 -19,19,-12.3,-12.3,12.3,12.3 0,25,21.6,21.6,25,25;fz13m:contact=-18.9,133,126.5,133 -19,19,-19,11 0,25,0,0;kkyqi:contact=-18.9,133,-11,133 -19,19,-15.8,15.8 0,25,0,0;4h9r5:material=PA6-GF;fqvky:material=PLA;czyni:material=1018 steel;2940 / 104.6=28.10707;#=1rxr8aj",
+  "touches": "0=1;0:4h9r5=0.81;0:fqvky=0.37;0:czyni=1;1=1;1:4h9r5=1",
+  "strength": "formed=",
+  "answer": "source=dgdtve03778131468;axis=z;solid=885461933;strength=1322607057;up=[0.94,-0.342,0];asked=793516023;seconds=32"
+ },
+ "partBox": [
+  [-19,-19,0],
+  [133,19,25]
+ ],
+ "partUp": [0.94,-0.342,0],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Horn screws",
+   "faces": [
+    "horn_screws hole [0,0,1] from [3.35,3.35,18.7] to [6.65,6.65,21.7] 0t7z-lawa-285-nezp-ndv6-@60kx",
+    "horn_screws hole [0,0,1] from [3.35,-6.65,18.7] to [6.65,-3.35,21.7] 0t7z-6bge-285-ndv6-silv-@q28z",
+    "horn_screws hole [0,0,1] from [-6.65,3.35,18.7] to [-3.35,6.65,21.7] 0t7z-pvfi-285-31be-silv-@yg0q",
+    "horn_screws hole [0,0,1] from [-6.65,-6.65,18.7] to [-3.35,-3.35,21.7] 0t7z-jq2y-285-silv-ndv6-@47q4"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Elbow blocked",
+   "faces": [
+    "pocket flat [1,0,0] from [104.6,-12.6,0] to [104.6,12.6,16] 0t7z-lpm3-100-@nmld"
+   ],
+   "newtons": [0,28.1,0],
+   "supports": false
+  }
+ ]
+}

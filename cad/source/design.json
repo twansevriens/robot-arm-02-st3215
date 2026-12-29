@@ -1,0 +1,6 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-24T09:20:00Z"},"title":"Three-servo robot arm","units":"engineering","couldInjure":true,"up":"z","risks":[],"suggest":[
+ {"title":"Try it","about":"Drive the joints and watch the tip"},
+ {"title":"Build it","about":"Print, buy, wire and assemble the arm"},
+ {"title":"Explore torque","about":"Joint torque by pose and payload"},
+ {"title":"Plan trajectories","about":"Compare joint and straight-line moves"},
+ {"title":"Map reach","about":"See where the tip can go"}]}

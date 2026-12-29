@@ -1,0 +1,2126 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "loose": [
+   "weight_eye",
+   "pen_holder",
+   "pen_test"
+  ]
+ },
+ "joints": {
+  "yaw": {
+   "sound": "motor"
+  },
+  "shoulder": {
+   "sound": "motor"
+  },
+  "elbow": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "mug": {
+   "model": "mug",
+   "at": [
+    -150,
+    130,
+    0
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    190,
+    -150,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    8
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -36,
+   22
+  ],
+  "at": [
+   72,
+   0,
+   138
+  ],
+  "span": 610
+ },
+ "scenes": [
+  {
+   "title": "Draw a square",
+   "seconds": 8.1,
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "139 mm <= upper_back.reach <= 141 mm",
+    "99 mm <= turntable.shoulder <= 101 mm"
+   ],
+   "props": {
+    "paper": {
+     "material": "paper",
+     "fixed": true,
+     "at": [
+      188,
+      0,
+      0.4
+     ],
+     "shapes": [
+      {
+       "box": [
+        150,
+        210,
+        0.8
+       ],
+       "color": "#fbfaf5"
+      }
+     ]
+    },
+    "sq00": {
+     "at": [
+      161.33,
+      -40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      0.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq01": {
+     "at": [
+      188.0,
+      -40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      0.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq02": {
+     "at": [
+      214.67,
+      -40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      0.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq10": {
+     "at": [
+      228.0,
+      -26.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq11": {
+     "at": [
+      228.0,
+      0.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq12": {
+     "at": [
+      228.0,
+      26.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq20": {
+     "at": [
+      214.67,
+      40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      180.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq21": {
+     "at": [
+      188.0,
+      40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      180.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq22": {
+     "at": [
+      161.33,
+      40.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      180.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq30": {
+     "at": [
+      148.0,
+      26.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      -90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq31": {
+     "at": [
+      148.0,
+      -0.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      -90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "sq32": {
+     "at": [
+      148.0,
+      -26.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      -90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        28.87,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "yaw",
+     "to": -15.12,
+     "most": "2.9 N·m",
+     "hold": 999,
+     "button": "Draw a square"
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "shoulder",
+     "to": 57.39,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "elbow",
+     "to": 107.97,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq00",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq01",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq02",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq10",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq11",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq12",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq20",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq21",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq22",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq30",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq31",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "sq32",
+     "opacity": 0
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": -15.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 73.04,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 99.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -12.9,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 75.43,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 86.38,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.36,
+     "for": 0.16,
+     "change": "sq00",
+     "opacity": 1
+    },
+    {
+     "t": 2.52,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -11.24,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.52,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 79.77,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.52,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 71.41,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.68,
+     "for": 0.16,
+     "change": "sq01",
+     "opacity": 1
+    },
+    {
+     "t": 2.84,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -9.95,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.84,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 86.73,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.84,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 52.34,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.0,
+     "for": 0.16,
+     "change": "sq02",
+     "opacity": 1
+    },
+    {
+     "t": 3.16,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -3.35,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.16,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 85.72,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.16,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 54.92,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.32,
+     "for": 0.16,
+     "change": "sq10",
+     "opacity": 1
+    },
+    {
+     "t": 3.48,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 3.35,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.48,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 85.72,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.48,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 54.92,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.64,
+     "for": 0.16,
+     "change": "sq11",
+     "opacity": 1
+    },
+    {
+     "t": 3.8,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 9.95,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.8,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 86.73,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.8,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 52.34,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.96,
+     "for": 0.16,
+     "change": "sq12",
+     "opacity": 1
+    },
+    {
+     "t": 4.12,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 11.24,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.12,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 79.77,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.12,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 71.41,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.28,
+     "for": 0.16,
+     "change": "sq20",
+     "opacity": 1
+    },
+    {
+     "t": 4.44,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 12.9,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.44,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 75.43,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.44,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 86.38,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.6,
+     "for": 0.16,
+     "change": "sq21",
+     "opacity": 1
+    },
+    {
+     "t": 4.76,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 15.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.76,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 73.04,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.76,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 99.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.92,
+     "for": 0.16,
+     "change": "sq22",
+     "opacity": 1
+    },
+    {
+     "t": 5.08,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": 5.15,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.08,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 72.8,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.08,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 101.11,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.24,
+     "for": 0.16,
+     "change": "sq30",
+     "opacity": 1
+    },
+    {
+     "t": 5.4,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -5.15,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.4,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 72.8,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.4,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 101.11,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.56,
+     "for": 0.16,
+     "change": "sq31",
+     "opacity": 1
+    },
+    {
+     "t": 5.72,
+     "for": 0.32,
+     "drive": "yaw",
+     "to": -15.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.72,
+     "for": 0.32,
+     "drive": "shoulder",
+     "to": 73.04,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.72,
+     "for": 0.32,
+     "drive": "elbow",
+     "to": 99.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 5.88,
+     "for": 0.16,
+     "change": "sq32",
+     "opacity": 1
+    },
+    {
+     "t": 6.04,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": -15.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.04,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 55.31,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.04,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 108.86,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.54,
+     "for": 1.0,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.54,
+     "for": 1.0,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.54,
+     "for": 1.0,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    }
+   ]
+  },
+  {
+   "title": "Arc or line",
+   "seconds": 11.6,
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "139 mm <= upper_back.reach <= 141 mm",
+    "99 mm <= turntable.shoulder <= 101 mm"
+   ],
+   "props": {
+    "paper": {
+     "material": "paper",
+     "fixed": true,
+     "at": [
+      188,
+      0,
+      0.4
+     ],
+     "shapes": [
+      {
+       "box": [
+        150,
+        210,
+        0.8
+       ],
+       "color": "#fbfaf5"
+      }
+     ]
+    },
+    "arc0": {
+     "at": [
+      158.5,
+      -74.1,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      64.94
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "arc1": {
+     "at": [
+      168.98,
+      -45.39,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      74.97
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "arc2": {
+     "at": [
+      174.3,
+      -15.28,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      84.99
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "arc3": {
+     "at": [
+      174.3,
+      15.28,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      95.01
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "arc4": {
+     "at": [
+      168.98,
+      45.39,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      105.03
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "arc5": {
+     "at": [
+      158.5,
+      74.1,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      115.06
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        32.89,
+        2.2,
+        0.4
+       ],
+       "color": "#2f6fb5",
+       "ghost": true
+      }
+     ]
+    },
+    "lin0": {
+     "at": [
+      152.0,
+      -73.33,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "lin1": {
+     "at": [
+      152.0,
+      -44.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "lin2": {
+     "at": [
+      152.0,
+      -14.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "lin3": {
+     "at": [
+      152.0,
+      14.67,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "lin4": {
+     "at": [
+      152.0,
+      44.0,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    },
+    "lin5": {
+     "at": [
+      152.0,
+      73.33,
+      1.1
+     ],
+     "turn": [
+      0,
+      0,
+      90.0
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "box": [
+        31.53,
+        2.2,
+        0.4
+       ],
+       "color": "#e8622c",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     -30,
+     30
+    ],
+    "at": [
+     75,
+     0,
+     122
+    ],
+    "span": 610
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "yaw",
+     "to": -30.07,
+     "most": "2.9 N·m",
+     "hold": 999,
+     "button": "Turn the base only"
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "shoulder",
+     "to": 60.38,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.1,
+     "drive": "elbow",
+     "to": 96.96,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc0",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc1",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc2",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc3",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc4",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "change": "arc5",
+     "opacity": 0
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": -30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 1.7,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": -20.05,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.2,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.35,
+     "for": 0.15,
+     "change": "arc0",
+     "opacity": 1
+    },
+    {
+     "t": 2.5,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": -10.02,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.5,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.5,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.65,
+     "for": 0.15,
+     "change": "arc1",
+     "opacity": 1
+    },
+    {
+     "t": 2.8,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 0.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.8,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.8,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 2.95,
+     "for": 0.15,
+     "change": "arc2",
+     "opacity": 1
+    },
+    {
+     "t": 3.1,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 10.02,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.1,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.1,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.25,
+     "for": 0.15,
+     "change": "arc3",
+     "opacity": 1
+    },
+    {
+     "t": 3.4,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 20.05,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.4,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.4,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.55,
+     "for": 0.15,
+     "change": "arc4",
+     "opacity": 1
+    },
+    {
+     "t": 3.7,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.7,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.7,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.85,
+     "for": 0.15,
+     "change": "arc5",
+     "opacity": 1
+    },
+    {
+     "t": 4.0,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": 30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.0,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 58.48,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.0,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 97.81,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.5,
+     "for": 1,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.5,
+     "for": 1,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 4.5,
+     "for": 1,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.1,
+     "for": 1.1,
+     "drive": "yaw",
+     "to": -30.07,
+     "most": "2.9 N·m",
+     "hold": 999,
+     "button": "Hold a straight line"
+    },
+    {
+     "t": 6.1,
+     "for": 1.1,
+     "drive": "shoulder",
+     "to": 60.38,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.1,
+     "for": 1.1,
+     "drive": "elbow",
+     "to": 96.96,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin0",
+     "opacity": 0
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin1",
+     "opacity": 0
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin2",
+     "opacity": 0
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin3",
+     "opacity": 0
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin4",
+     "opacity": 0
+    },
+    {
+     "t": 6.1,
+     "for": 0.1,
+     "change": "lin5",
+     "opacity": 0
+    },
+    {
+     "t": 7.2,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": -30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.2,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.2,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.7,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": -21.1,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.7,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 73.71,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.7,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 94.52,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 7.85,
+     "for": 0.15,
+     "change": "lin0",
+     "opacity": 1
+    },
+    {
+     "t": 8.0,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": -10.92,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.0,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 73.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.0,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 98.32,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.15,
+     "for": 0.15,
+     "change": "lin1",
+     "opacity": 1
+    },
+    {
+     "t": 8.3,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 0.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.3,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 72.96,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.3,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 99.59,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.45,
+     "for": 0.15,
+     "change": "lin2",
+     "opacity": 1
+    },
+    {
+     "t": 8.6,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 10.92,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.6,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 73.12,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.6,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 98.32,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.75,
+     "for": 0.15,
+     "change": "lin3",
+     "opacity": 1
+    },
+    {
+     "t": 8.9,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 21.1,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.9,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 73.71,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 8.9,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 94.52,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.05,
+     "for": 0.15,
+     "change": "lin4",
+     "opacity": 1
+    },
+    {
+     "t": 9.2,
+     "for": 0.3,
+     "drive": "yaw",
+     "to": 30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.2,
+     "for": 0.3,
+     "drive": "shoulder",
+     "to": 75.0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.2,
+     "for": 0.3,
+     "drive": "elbow",
+     "to": 88.23,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.35,
+     "for": 0.15,
+     "change": "lin5",
+     "opacity": 1
+    },
+    {
+     "t": 9.5,
+     "for": 0.5,
+     "drive": "yaw",
+     "to": 30.07,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.5,
+     "for": 0.5,
+     "drive": "shoulder",
+     "to": 58.48,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 9.5,
+     "for": 0.5,
+     "drive": "elbow",
+     "to": 97.81,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 10.0,
+     "for": 1,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 10.0,
+     "for": 1,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 10.0,
+     "for": 1,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    }
+   ]
+  },
+  {
+   "title": "Feel the load",
+   "seconds": 6.5,
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "139 mm <= upper_back.reach <= 141 mm",
+    "99 mm <= turntable.shoulder <= 101 mm"
+   ],
+   "props": {
+    "weight": {
+     "material": "steel",
+     "grams": "load",
+     "at": [
+      83.68,
+      0,
+      221.5
+     ],
+     "shapes": [
+      {
+       "cylinder": [
+        26,
+        26
+       ],
+       "color": "#c9a24a",
+       "finish": "metal"
+      },
+      {
+       "tube": [
+        [
+         0,
+         0,
+         13
+        ],
+        [
+         0,
+         0,
+         19
+        ]
+       ],
+       "d": 4,
+       "finish": "metal"
+      }
+     ]
+    }
+   },
+   "ropes": [
+    {
+     "path": [
+      [
+       "pointer",
+       139,
+       0,
+       0
+      ],
+      [
+       "weight",
+       0,
+       0,
+       19
+      ]
+     ],
+     "color": "#e8622c",
+     "d": 1.5
+    }
+   ],
+   "sliders": [
+    {
+     "name": "Load",
+     "id": "load",
+     "range": [
+      "10 g",
+      "200 g"
+     ],
+     "value": "100 g",
+     "step": "10 g",
+     "shownAs": "mass (g)",
+     "on": "weight"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Shoulder torque",
+     "effort": "shoulder"
+    },
+    {
+     "name": "Elbow torque",
+     "effort": "elbow"
+    }
+   ],
+   "camera": {
+    "from": [
+     -12,
+     10
+    ],
+    "at": [
+     90,
+     0,
+     150
+    ],
+    "span": 560
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.8,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999,
+     "button": "Stretch out"
+    },
+    {
+     "t": 0.6,
+     "for": 1.8,
+     "drive": "shoulder",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 0.6,
+     "for": 1.8,
+     "drive": "elbow",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.9,
+     "for": 1.8,
+     "drive": "yaw",
+     "to": 0,
+     "most": "2.9 N·m",
+     "hold": 999,
+     "button": "Fold back"
+    },
+    {
+     "t": 3.9,
+     "for": 1.8,
+     "drive": "shoulder",
+     "to": -20,
+     "most": "2.9 N·m",
+     "hold": 999
+    },
+    {
+     "t": 3.9,
+     "for": 1.8,
+     "drive": "elbow",
+     "to": 90,
+     "most": "2.9 N·m",
+     "hold": 999
+    }
+   ]
+  }
+ ]
+}

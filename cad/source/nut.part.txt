@@ -1,0 +1,10 @@
+partdown 2
+part "M20 steel nut, ballast" {
+  material "1018 steel"
+  color "#8f9398"
+  bought
+  designation "ISO 4032 M20 hex nut"
+  sketch plan on xy { outline = ngon(6, across: 30) - circle(d: 17.3) }
+  body = extrude(plan, 16)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
