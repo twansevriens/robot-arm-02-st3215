@@ -127,11 +127,14 @@ arc     x y  radius  from to
 
 ## How accurate it is
 
-A 60 mm square came out at 58.2 x 59.2 mm, measured from a photo. The main causes are:
+With `tune`, a 16 mm wheel stays within 0.7 mm of a true circle, and 0.23 mm on average (RMS).
+[Experiment 001](experiments/001-drawing-accuracy/README.md) has the measurements.
 
-- Joints stop up to 0.4° short, about 1.5 mm at the pen. `tune` measures and corrects this.
-- The pen holder's 10.0 mm shank has play in its 10.3 mm socket. A layer of tape helps.
-- The pen has some play in its rings.
+![Three cars, before and after the correction](experiments/001-drawing-accuracy/three-cars.png)
+
+- Joints stop 0.2° to 0.35° short. This is the main error, and `tune` measures and corrects it.
+- Sloping lines still show small steps. The cause isn't known yet.
+- The pen holder's shank has play in its socket. Tape alone didn't make the wheels rounder.
 
 ## Files
 
@@ -142,6 +145,7 @@ A 60 mm square came out at 58.2 x 59.2 mm, measured from a photo. The main cause
 | `cad/step` | Each printed part, to open in FreeCAD or other CAD |
 | `cad/print` | The same parts, ready for the slicer |
 | `cad/source` | The text the parts were made from (Partdown, in Claude's 3D Builds), handy for comparing versions |
+| `experiments` | Tests on the real arm, with their data |
 | `docs` | Build guide, drilling template and picture |
 
 ## Credits

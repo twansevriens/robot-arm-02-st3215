@@ -1,0 +1,4 @@
+car,left_wheel_width_mm,left_wheel_height_mm,left_wheel_rms_mm,left_wheel_worst_mm,right_wheel_width_mm,right_wheel_height_mm,right_wheel_rms_mm,right_wheel_worst_mm,slope_waviness_rms_mm
+1,15.69,16.25,0.45,0.93,14.42,15.26,0.36,0.89,0.09
+2,15.62,17.52,0.59,1.25,14.16,17.68,0.86,1.77,0.14
+3,16.31,16.36,0.22,0.69,16.09,15.52,0.24,0.63,0.16

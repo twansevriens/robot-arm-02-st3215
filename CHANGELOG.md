@@ -4,6 +4,9 @@ STEP and STL files don't show what changed inside them, so write it here: what, 
 
 ## Unreleased
 
+- Experiment 001 added: drawing accuracy before and after tape and `tune`.
+- `tune` confirmed on the real arm: wheels went from 0.73 to 0.23 mm off round (RMS).
+
 ## 1.0 - First drawings
 
 The first version that was built, moved and drew a car.
