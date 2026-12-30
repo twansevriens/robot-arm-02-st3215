@@ -14,6 +14,7 @@ No arm needed (plots and numbers):
 
     python arm_lab.py draw car.txt --tool pen        preview a drawing (add --port to draw it)
     python arm_lab.py draw circle 45 30 25 --tool pen      the same, without a file
+    python arm_lab.py draw spiro 45 30 28 96 36 70 --tool pen     a spirograph
     python arm_lab.py demo --tool pen --slow         a show in the air, cap on
 
 Add --tool pen whenever the pen holder is fitted. The table is z = 0, and the
@@ -33,7 +34,7 @@ ZERO POSE: both links straight up, yaw arrow at 0.
 Yaw is positive counter-clockwise from above. Shoulder and elbow are
 positive leaning toward +X.
 """
-import argparse, json, os, sys, time
+import argparse, json, math, os, sys, time
 import numpy as np
 
 # ---- The arm -------------------------------------------------------------
@@ -178,11 +179,49 @@ def square_path(x, y, size, lift=20, speed=25):
 SHEET_W, SHEET_H = 90.0, 60.0
 
 
+def spiro(x, y, size, ring, wheel, hole):
+    """A spirograph: a wheel rolls inside a ring, with the pen in a hole.
+    size: outer radius in mm. ring, wheel: teeth. hole: 0 (middle) to 100 (edge).
+    Returns points 0.1 mm apart along the curve."""
+    if ring != int(ring) or wheel != int(wheel) or not 0 < wheel < ring:
+        sys.exit("Spiro: ring and wheel are whole numbers of teeth, and the wheel is smaller")
+    if size <= 0 or not 0 < hole <= 100:
+        sys.exit("Spiro: the radius is more than 0, and the hole is from 1 to 100")
+    turns = int(wheel) // math.gcd(int(ring), int(wheel))
+    if turns > 40:
+        sys.exit(f"Spiro: that needs {turns} turns to close. Pick teeth that share a factor, such as 96 and 36")
+    a = np.linspace(0, 2 * np.pi * turns, 2000 * turns + 1)
+    far, d = ring - wheel, wheel * hole / 100           # wheel's center, and pen from there
+    p = np.c_[far * np.cos(a) + d * np.cos(far / wheel * a),
+              far * np.sin(a) - d * np.sin(far / wheel * a)] * size / (far + d) + [x, y]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    even = np.linspace(0, s[-1], int(s[-1] / 0.1) + 2)
+    return np.c_[np.interp(even, s, p[:, 0]), np.interp(even, s, p[:, 1])]
+
+
+def along(p, speed, push=150.0, start=60.0):
+    """When to be at each point of a curve: at 'speed' mm/s, slower in tight
+    bends (push, mm/s^2 sideways) and easing in and out (start, mm/s^2)."""
+    ds = np.linalg.norm(np.diff(p, axis=0), axis=1)
+    s = np.r_[0, np.cumsum(ds)]
+    step = 5                                            # look 0.5 mm either way for the bend
+    a, b = p[step:-step] - p[:-2 * step], p[2 * step:] - p[step:-step]
+    turn = np.abs(np.arctan2(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0], (a * b).sum(1)))
+    bend = np.pad(turn / (step * ds.mean()), step, mode="edge")
+    v = np.minimum(speed, np.sqrt(push / np.maximum(bend, 1e-9)))
+    v[0] = v[-1] = 0
+    for k in range(1, len(v)):                          # speed up gently ...
+        v[k] = min(v[k], math.sqrt(v[k - 1] ** 2 + 2 * start * ds[k - 1]))
+    for k in range(len(v) - 2, -1, -1):                 # ... and slow down in time
+        v[k] = min(v[k], math.sqrt(v[k + 1] ** 2 + 2 * start * ds[k]))
+    return np.r_[0, np.cumsum(2 * ds / (v[1:] + v[:-1]))], s
+
+
 def read_drawing(words):
     """A file name, or shapes typed directly with + between them -> list of
     strokes, each a list of pieces to draw in one go."""
     strokes = []
-    if words[0].lower() in ("line", "box", "circle", "arc"):
+    if words[0].lower() in ("line", "box", "circle", "arc", "spiro"):
         name, rows = "what you typed", " ".join(words).split("+")
     elif len(words) == 1:
         name = words[0]
@@ -191,7 +230,7 @@ def read_drawing(words):
         except OSError:
             sys.exit(f"There's no file called {name} in this folder")
     else:
-        sys.exit("Give a file name, or shapes such as: draw circle 45 30 25 + box 10 10 20 20")
+        sys.exit("Give a file name, or shapes such as: draw circle 45 30 25 + box 10 10 20 20, or spiro 45 30 28 96 36 70")
     for n, row in enumerate(rows, 1):
         words = row.split("#")[0].replace(",", " ").split()
         if not words:
@@ -208,12 +247,14 @@ def read_drawing(words):
                 strokes.append([("arc", (*v, 0.0, 360.0))])
             elif kind == "arc" and len(v) == 5:
                 strokes.append([("arc", tuple(v))])
+            elif kind == "spiro" and len(v) == 6:
+                strokes.append([("spiro", spiro(*v))])
             else:
                 raise ValueError
         except ValueError:
             sys.exit(f"Shape or line {n} of {name} isn't clear: {row.strip()}\n"
                      "Use: line x y x y ...  |  box x y width height  |  circle x y radius  |  "
-                     "arc x y radius from to")
+                     "arc x y radius from to  |  spiro x y radius ring wheel hole")
     if not strokes:
         sys.exit(f"{name} has no shapes in it")
     return strokes
@@ -251,6 +292,8 @@ def draw_path(strokes, speed=30, lift=10):
             on = lambda u: np.array([x + r * np.cos(np.radians(a0 + u * (a1 - a0))),
                                      y + r * np.sin(np.radians(a0 + u * (a1 - a0)))])
             first, last = on(0), on(1)
+        elif kind == "spiro":
+            first, last = v[0], v[-1]
         else:
             first, last = np.array(v), np.array(stroke[-1][1])
         if here is None:
@@ -262,6 +305,13 @@ def draw_path(strokes, speed=30, lift=10):
             T = max(0.8, 1.875 * r * abs(np.radians(a1 - a0)) / speed)
             add(lambda u: sheet(on(u)), T)
             ink.append(np.array([on(u) for u in np.linspace(0, 1, 60)]))
+        elif kind == "spiro":
+            tt, _ = along(v, speed)
+            at = np.linspace(0, tt[-1], int(tt[-1] * 50) + 2)
+            q = np.array([ik(sheet((np.interp(x, tt, v[:, 0]), np.interp(x, tt, v[:, 1])))) for x in at])
+            t.append(t[-1][-1] + at[1:])
+            Q.append(q[1:])
+            ink.append(v)
         else:
             pts = [np.array(p) for _, p in stroke]
             for a, b in zip(pts, pts[1:]):
@@ -668,7 +718,7 @@ def main():
         p = S.add_parser(name)
         for x in args.split():
             if x == "file":
-                p.add_argument(x, nargs="+", help="a file, or shapes like: circle 45 30 25 + box 10 10 20 20")
+                p.add_argument(x, nargs="+", help="a file, or shapes like: circle 45 30 25 + box 10 10 20 20, or spiro 45 30 28 96 36 70")
             else:
                 p.add_argument(x, type=int if x == "joint" else float)
         p.add_argument("--payload", type=float, default=0, help="grams at the tip")
