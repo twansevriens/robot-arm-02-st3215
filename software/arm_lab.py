@@ -23,6 +23,7 @@ pen should touch it lightly there. Without it, the tip is the pointer's.
 With the arm (try 'plan' without --port first):
     python arm_lab.py read  --port COM5
     python arm_lab.py link  --port COM5              test the connection, nothing moves
+    python arm_lab.py health --port COM5             what each servo says about itself, nothing moves
     python arm_lab.py stress --port COM5             motors on, standing still
     python arm_lab.py tune --tool pen --port COM5    measure and correct how far joints stop short
     python arm_lab.py watch --port COM5              move by hand, see FK live
@@ -194,9 +195,38 @@ def spiro(x, y, size, ring, wheel, hole):
     far, d = ring - wheel, wheel * hole / 100           # wheel's center, and pen from there
     p = np.c_[far * np.cos(a) + d * np.cos(far / wheel * a),
               far * np.sin(a) - d * np.sin(far / wheel * a)] * size / (far + d) + [x, y]
+    return evenly(p)
+
+
+def evenly(p):
+    """The same line, with points 0.1 mm apart."""
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     even = np.linspace(0, s[-1], int(s[-1] / 0.1) + 2)
     return np.c_[np.interp(even, s, p[:, 0]), np.interp(even, s, p[:, 1])]
+
+
+def number(x, y, height, digits):
+    """Digits, each drawn without lifting the pen. x, y: bottom left corner."""
+    W = 0.7                                             # width of a digit 1 high
+    h = W / 2
+
+    def arc(cx, cy, rx, ry, a, b):
+        u = np.radians(np.linspace(a, b, 60))
+        return [*np.c_[cx + rx * np.cos(u), cy + ry * np.sin(u)]]
+
+    shapes = {
+        "0": arc(h, 1 - h, h, h, 90, 180) + arc(h, h, h, h, 180, 360) + arc(h, 1 - h, h, h, 0, 90),
+        "1": [(0.1, 0.75), (h, 1), (h, 0)],
+        "2": arc(h, 1 - h, h, h, 170, -35) + [(0, 0), (W, 0)],
+        "3": arc(h, 0.75, 0.3, 0.25, 150, -90) + arc(h, 0.25, h, 0.25, 90, -150),
+        "4": [(0.5, 0), (0.5, 1), (0, 0.3), (W, 0.3)],
+        "5": [(0.62, 1), (0.1, 1), (0.05, 0.55)] + arc(0.33, 0.32, 0.37, 0.32, 130, -150),
+        "6": [(0.55, 1)] + arc(h, 0.32, h, 0.32, 160, 520),
+        "7": [(0, 1), (W, 1), (0.25, 0)],
+        "8": arc(h, 0.76, 0.28, 0.24, -90, 270) + arc(h, 0.26, h, 0.26, 90, -270),
+        "9": arc(h, 0.68, h, 0.32, -20, 340) + [(0.15, 0)],
+    }
+    return [evenly(np.array(shapes[d]) * height + [x + k * (W + 0.25) * height, y]) for k, d in enumerate(digits)]
 
 
 def along(p, speed, push=150.0, start=60.0):
@@ -221,7 +251,7 @@ def read_drawing(words):
     """A file name, or shapes typed directly with + between them -> list of
     strokes, each a list of pieces to draw in one go."""
     strokes = []
-    if words[0].lower() in ("line", "box", "circle", "arc", "spiro"):
+    if words[0].lower() in ("line", "box", "circle", "arc", "spiro", "number"):
         name, rows = "what you typed", " ".join(words).split("+")
     elif len(words) == 1:
         name = words[0]
@@ -249,12 +279,14 @@ def read_drawing(words):
                 strokes.append([("arc", tuple(v))])
             elif kind == "spiro" and len(v) == 6:
                 strokes.append([("spiro", spiro(*v))])
+            elif kind == "number" and len(v) == 4 and words[4].isdigit() and v[2] > 0:
+                strokes += [[("spiro", p)] for p in number(*v[:3], words[4])]
             else:
                 raise ValueError
         except ValueError:
             sys.exit(f"Shape or line {n} of {name} isn't clear: {row.strip()}\n"
                      "Use: line x y x y ...  |  box x y width height  |  circle x y radius  |  "
-                     "arc x y radius from to  |  spiro x y radius ring wheel hole")
+                     "arc x y radius from to  |  spiro x y radius ring wheel hole  |  number x y height digits")
     if not strokes:
         sys.exit(f"{name} has no shapes in it")
     return strokes
@@ -426,6 +458,10 @@ class Aim:
 
 
 # ==== 4. SERVO BUS ========================================================
+class Stuck(Exception):
+    """A servo that still answers, but doesn't go where it's told."""
+
+
 class Bus:
     """Just enough of the ST servo protocol, over the driver board's USB."""
     TORQUE, ACC, GOAL, LIMIT, POS = 40, 41, 42, 48, 56
@@ -545,6 +581,28 @@ class Bus:
         for i in IDS:
             self.write(i, self.TORQUE, [0])
 
+    def health(self):
+        """What each servo says about itself. Only reads, so nothing moves."""
+        flags = {1: "voltage", 2: "position sensor", 4: "temperature", 8: "current", 32: "overload"}
+        for i in IDS:
+            for _ in range(8):
+                try:
+                    on = self.read(i, self.TORQUE, 1)[0]
+                    cap = self.read(i, self.LIMIT, 2)
+                    d = self.read(i, self.POS, 15)
+                    break
+                except IOError:
+                    time.sleep(0.005)
+            else:
+                print(f"  Servo {i}: doesn't answer")
+                continue
+            load = (d[4] | d[5] << 8) & 0x3FF
+            amp = ((d[13] | d[14] << 8) & 0x7FFF) * 0.0065
+            fault = [name for bit, name in flags.items() if d[9] & bit]
+            print(f"  Servo {i}: motor {'ON' if on else 'OFF'}, {d[6] / 10:.1f} V, {d[7]} C, "
+                  f"load {load / 10:.0f}%, {amp:.2f} A, torque limit {(cap[0] | cap[1] << 8) / 10:.0f}%, "
+                  f"fault: {', '.join(fault) or 'none'}")
+
     def explain(self):
         """After a silence: who answers now, and did anything switch itself off?"""
         print("\nThe arm stopped answering. Looking for the reason...")
@@ -637,6 +695,7 @@ class Bus:
         start = heard = time.perf_counter()
         due, k = 0.0, 0
         aim, before = Aim(), 0.0
+        far = [0, 0, 0]                         # readings in a row far off the path
         try:
             while True:
                 now = time.perf_counter() - start
@@ -653,13 +712,21 @@ class Bus:
                         q, amp = self.one(k)
                         heard = time.perf_counter()
                         got[k].append((heard - start, q, amp))
+                        off = abs(np.degrees(q - at(heard - start)[k]))
+                        slack = 3 + 0.1 * abs(np.degrees(speed[k]))   # deg, more when it's fast
+                        far[k] = far[k] + 1 if off > slack else 0
+                        if far[k] >= 3:
+                            raise Stuck(f"servo {IDS[k]} is {off:.0f} deg behind")
                     except IOError as e:
                         missed += 1
                         if time.perf_counter() - heard > 1.5:
                             raise IOError(f"no answers for a while, last: {e}")
                     k = (k + 1) % 3
-        except (KeyboardInterrupt, IOError) as e:
-            if isinstance(e, IOError):
+        except (KeyboardInterrupt, IOError, Stuck) as e:
+            if isinstance(e, Stuck):
+                print("\nA joint isn't following. Its state right now:")
+                self.health()
+            elif isinstance(e, IOError):
                 self.explain()
             try:
                 self.send(self.state()[0])
@@ -713,7 +780,7 @@ def main():
     P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     S = P.add_subparsers(dest="cmd", required=True)
     for name, args in dict(fk="yaw shoulder elbow", ik="x y z", jacobian="yaw shoulder elbow",
-                           plan="x0 y0 z0 x1 y1 z1", torque="", square="x y size", demo="", draw="file", link="", tune="", stress="", read="", watch="",
+                           plan="x0 y0 z0 x1 y1 z1", torque="", square="x y size", demo="", draw="file", link="", tune="", stress="", health="", read="", watch="",
                            jog="joint degrees", release="").items():
         p = S.add_parser(name)
         for x in args.split():
@@ -740,7 +807,7 @@ def main():
     TABLE = -a.drop
     if a.port and a.cmd in ("draw", "square", "plan"):
         load_tune(not a.raw)
-    if a.cmd in ("link", "tune", "stress", "read", "watch", "jog", "release") and not a.port:
+    if a.cmd in ("link", "health", "tune", "stress", "read", "watch", "jog", "release") and not a.port:
         sys.exit("This one needs the arm: add --port")
     if a.tool == "pen" and a.payload:
         sys.exit("The pen's own weight is already counted, so leave out --payload")
@@ -957,6 +1024,8 @@ def main():
         elif a.cmd == "stress":
             ready("The motors switch on and hold still for 6 seconds.")
             bus.stress()
+        elif a.cmd == "health":
+            bus.health()
         elif a.cmd == "read":
             q, amp, volt, temp = bus.state()
             print(deg(q), "\nTip:", xyz(fk(q)))
