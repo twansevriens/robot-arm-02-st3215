@@ -205,8 +205,8 @@ def evenly(p):
     return np.c_[np.interp(even, s, p[:, 0]), np.interp(even, s, p[:, 1])]
 
 
-def number(x, y, height, digits):
-    """Digits, each drawn without lifting the pen. x, y: bottom left corner."""
+def letters(x, y, height, words):
+    """Digits and capitals, with as few lifts as possible. x, y: bottom left corner."""
     W = 0.7                                             # width of a digit 1 high
     h = W / 2
 
@@ -226,7 +226,46 @@ def number(x, y, height, digits):
         "8": arc(h, 0.76, 0.28, 0.24, -90, 270) + arc(h, 0.26, h, 0.26, 90, -270),
         "9": arc(h, 0.68, h, 0.32, -20, 340) + [(0.15, 0)],
     }
-    return [evenly(np.array(shapes[d]) * height + [x + k * (W + 0.25) * height, y]) for k, d in enumerate(digits)]
+    shapes.update({
+        "A": [[(0, 0), (h, 1), (W, 0)], [(0.12, 0.35), (W - 0.12, 0.35)]],
+        "B": [(0, 0), (0, 1), (0.35, 1)] + arc(0.35, 0.76, 0.27, 0.24, 90, -90) + [(0, 0.52), (0.38, 0.52)] + arc(0.38, 0.26, 0.32, 0.26, 90, -90) + [(0, 0)],
+        "C": arc(0.4, 0.5, 0.4, 0.5, 50, 310),
+        "D": [(0, 0), (0, 1), (0.2, 1)] + arc(0.2, 0.5, 0.5, 0.5, 90, -90) + [(0, 0)],
+        "E": [[(0.62, 1), (0, 1), (0, 0), (0.62, 0)], [(0, 0.52), (0.52, 0.52)]],
+        "F": [[(0.62, 1), (0, 1), (0, 0)], [(0, 0.52), (0.5, 0.52)]],
+        "G": arc(0.4, 0.5, 0.4, 0.5, 50, 335) + [(W, 0.45), (0.42, 0.45)],
+        "H": [[(0, 1), (0, 0)], [(W, 1), (W, 0)], [(0, 0.5), (W, 0.5)]],
+        "I": [(h, 1), (h, 0)],
+        "J": [(0.55, 1), (0.55, 0.28)] + arc(0.28, 0.28, 0.27, 0.28, 0, -160),
+        "K": [[(0, 1), (0, 0)], [(W, 1), (0, 0.42)], [(0.22, 0.6), (W, 0)]],
+        "L": [(0, 1), (0, 0), (0.6, 0)],
+        "M": [(0, 0), (0, 1), (h, 0.35), (W, 1), (W, 0)],
+        "N": [(0, 0), (0, 1), (W, 0), (W, 1)],
+        "O": arc(h, 0.5, h, 0.5, 90, 450),
+        "P": [(0, 0), (0, 1), (0.4, 1)] + arc(0.4, 0.73, 0.28, 0.27, 90, -90) + [(0, 0.46)],
+        "Q": [arc(h, 0.5, h, 0.5, 90, 450), [(0.42, 0.28), (W, 0)]],
+        "R": [(0, 0), (0, 1), (0.4, 1)] + arc(0.4, 0.73, 0.28, 0.27, 90, -90) + [(0, 0.46), (0.3, 0.46), (W, 0)],
+        "S": arc(h, 0.75, 0.31, 0.25, 40, 270) + arc(h, 0.25, 0.33, 0.25, 90, -140),
+        "T": [[(0, 1), (W, 1)], [(h, 1), (h, 0)]],
+        "U": [(0, 1), (0, h)] + arc(h, h, h, h, 180, 360) + [(W, 1)],
+        "V": [(0, 1), (h, 0), (W, 1)],
+        "W": [(0, 1), (0.17, 0), (h, 0.65), (W - 0.17, 0), (W, 1)],
+        "X": [[(0, 1), (W, 0)], [(W, 1), (0, 0)]],
+        "Y": [[(0, 1), (h, 0.5), (W, 1)], [(h, 0.5), (h, 0)]],
+        "Z": [(0, 1), (W, 1), (0, 0), (W, 0)],
+        "-": [(0.1, 0.5), (W - 0.1, 0.5)],
+        "!": [[(h, 1), (h, 0.3)], [(h, 0.08), (h, 0)]],
+    })
+    out = []
+    for c in words:
+        if c != " ":
+            s = shapes[c]                               # one line, or a list of lines
+            for line in (s if isinstance(s[0], list) else [s]):
+                out.append(evenly(np.array(line) * height + [x, y]))
+        x += (0.45 if c == " " else W + 0.25) * height
+    if not out:
+        raise ValueError
+    return out
 
 
 def along(p, speed, push=150.0, start=60.0):
@@ -251,7 +290,7 @@ def read_drawing(words):
     """A file name, or shapes typed directly with + between them -> list of
     strokes, each a list of pieces to draw in one go."""
     strokes = []
-    if words[0].lower() in ("line", "box", "circle", "arc", "spiro", "number"):
+    if words[0].lower() in ("line", "box", "circle", "arc", "spiro", "number", "text"):
         name, rows = "what you typed", " ".join(words).split("+")
     elif len(words) == 1:
         name = words[0]
@@ -267,6 +306,10 @@ def read_drawing(words):
             continue
         kind = words[0].lower()
         try:
+            if kind == "text":
+                x, y, height = [float(x) for x in words[1:4]]
+                strokes += [[("spiro", p)] for p in letters(x, y, height, " ".join(words[4:]).upper())]
+                continue
             v = [float(x) for x in words[1:]]
             if kind == "line" and len(v) >= 4 and len(v) % 2 == 0:
                 strokes.append([("to", p) for p in zip(v[::2], v[1::2])])
@@ -280,13 +323,13 @@ def read_drawing(words):
             elif kind == "spiro" and len(v) == 6:
                 strokes.append([("spiro", spiro(*v))])
             elif kind == "number" and len(v) == 4 and words[4].isdigit() and v[2] > 0:
-                strokes += [[("spiro", p)] for p in number(*v[:3], words[4])]
+                strokes += [[("spiro", p)] for p in letters(*v[:3], words[4])]
             else:
                 raise ValueError
-        except ValueError:
+        except (ValueError, KeyError):
             sys.exit(f"Shape or line {n} of {name} isn't clear: {row.strip()}\n"
                      "Use: line x y x y ...  |  box x y width height  |  circle x y radius  |  "
-                     "arc x y radius from to  |  spiro x y radius ring wheel hole  |  number x y height digits")
+                     "arc x y radius from to  |  spiro x y radius ring wheel hole  |  number x y height digits  |  text x y height WORDS")
     if not strokes:
         sys.exit(f"{name} has no shapes in it")
     return strokes
@@ -428,6 +471,7 @@ def motion_torque(t, Q, payload_g=0):
 TUNE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "arm_tune.json")
 # short: rad each joint stops before its target, whichever way it comes from.
 # bias:  rad it is always off the same way, from gravity for example.
+SMOOTH = False                              # set by --smooth
 TUNE = {"short": [0.0, 0.0, 0.0], "bias": [0.0, 0.0, 0.0]}
 
 
@@ -548,13 +592,13 @@ class Bus:
             temp.append(d[7])
         return np.radians(np.array(q) * SIGN), np.array(amp) * SIGN, volt, temp
 
-    def send(self, q, rate=None):
+    def send(self, q, rate=None, least=60):
         """Goal angles (rad), and how fast to go there (rad/s, one per joint)."""
         steps = np.rint(MIDDLE + np.degrees(q) * SIGN * STEPS).astype(int)
         rates = [1500] * 3 if rate is None else np.degrees(np.abs(rate)) * STEPS
         data = [self.GOAL, 6]
         for i, p, v in zip(IDS, steps, rates):
-            p, v = int(np.clip(p, 0, 4095)), int(np.clip(v, 60, 1500))
+            p, v = int(np.clip(p, 0, 4095)), int(np.clip(v, least, 1500))
             data += [i, p & 255, p >> 8, 0, 0, v & 255, v >> 8]
         self.s.write(self.packet(254, 0x83, data))
 
@@ -682,6 +726,80 @@ class Bus:
             print(f"  {name:9s} stops {np.degrees(short[-1]):.2f} deg short, and is always off by {np.degrees(bias[-1]):+.2f} deg")
         return short, bias
 
+    def glide(self, t, Q):
+        """Like run(), but in place of "go to the next point" each order says
+        "keep going at this speed", with a goal the servo should never reach.
+        A late order then doesn't make a joint stop and start again."""
+        x = np.arange(0, t[-1] + 0.02, 0.01)
+        X = np.array([np.interp(x, t, Q[:, k]) for k in range(3)]).T
+        aim, V = Aim(), np.gradient(X, x, axis=0)
+        Y = np.array([aim(q, v, 0.01) for q, v in zip(X, V)])       # what to ask for
+        for _ in range(2):                                          # take the edges off
+            Y[1:-1] = (Y[:-2] + 2 * Y[1:-1] + Y[2:]) / 4
+        U = np.gradient(Y, x, axis=0)
+        see = lambda A, at: np.array([np.interp(at, x, A[:, k]) for k in range(3)])
+        REACH, LEAST = 0.15, np.radians(0.9)
+        got, far = [[], [], []], [0, 0, 0]
+        p, goal, rate = Y[0].copy(), Y[0].copy(), np.zeros(3)       # where the servos should be by now
+        start = heard = time.perf_counter()
+        before, due, k, asked, missed = 0.0, 0.3, 0, 0, 0
+
+        def model(now):
+            nonlocal p, before
+            p = p + np.clip(goal - p, -rate * (now - before), rate * (now - before))
+            before = now
+
+        try:
+            while True:
+                now = time.perf_counter() - start
+                if now >= t[-1]:
+                    break
+                model(now)
+                goal = see(Y, now) + see(U, now) * REACH
+                rate = np.maximum(np.abs(goal - p) / REACH, LEAST)
+                self.send(goal, rate, 10)
+                time.sleep(0.012)
+                if now >= due:
+                    due, asked = now + 0.15, asked + 1
+                    try:
+                        q, amp = self.one(k)
+                        heard = time.perf_counter()
+                        now = heard - start
+                        model(now)
+                        got[k].append((now, q, amp))
+                        want = see(X, now)[k]
+                        # nudge the model toward what the servo says
+                        p[k] += 0.25 * (q + see(Y, now)[k] - want - p[k])
+                        far[k] = far[k] + 1 if abs(np.degrees(q - want)) > 3 + 0.1 * np.degrees(rate[k]) else 0
+                        if far[k] >= 3:
+                            raise Stuck(f"servo {IDS[k]} is {abs(np.degrees(q - want)):.0f} deg behind")
+                    except IOError as e:
+                        missed += 1
+                        if time.perf_counter() - heard > 2.5:
+                            raise IOError(f"no answers for a while, last: {e}")
+                    k = (k + 1) % 3
+        except (KeyboardInterrupt, IOError, Stuck) as e:
+            if isinstance(e, Stuck):
+                print("\nA joint isn't following. Its state right now:")
+                self.health()
+            elif isinstance(e, IOError):
+                self.explain()
+            try:
+                self.send(self.state()[0])
+            except IOError:
+                pass
+            sys.exit(f"\nStopped ({e or 'Ctrl+C'}). The arm is still powered. Hold it, then run 'release'.")
+        self.send(Y[-1], [0.5] * 3)
+        time.sleep(0.1)
+        if missed:
+            print(f"({missed} of {asked} readings were lost, the move wasn't affected)")
+        if min(len(g) for g in got) < 2:
+            return np.empty((0, 7))
+        G = [np.array(g) for g in got]
+        x = np.arange(max(g[0, 0] for g in G), min(g[-1, 0] for g in G), 0.1)
+        return np.column_stack([x] + [np.interp(x, g[:, 0], g[:, 1]) for g in G]
+                               + [np.interp(x, g[:, 0], g[:, 2]) for g in G])
+
     def run(self, t, Q):
         """Follow a path and log what really happened. Ctrl+C stops and holds.
 
@@ -689,6 +807,8 @@ class Bus:
         skips points instead of sending late ones in a burst."""
         t, Q = np.asarray(t, float), np.asarray(Q, float)
         at = lambda x: np.array([np.interp(x, t, Q[:, k]) for k in range(3)])
+        if SMOOTH:
+            return self.glide(t, Q)
         AHEAD = 0.08                            # s, orders reach this far ahead
         got = [[], [], []]                      # (time, angle, current) per joint
         asked = missed = 0
@@ -795,6 +915,7 @@ def main():
         p.add_argument("--tool", choices=("pointer", "pen"), default="pointer")
         p.add_argument("--drop", type=float, default=0, help="mm the pen must go lower to meet the paper")
         p.add_argument("--raw", action="store_true", help="without the correction from 'tune'")
+        p.add_argument("--smooth", action="store_true", help="steady speeds in place of steps (new, being tested)")
         p.add_argument("--speed", type=float, default=30, help="drawing speed, mm/s")
         p.add_argument("--slow", action="store_true", help="demo at half speed")
         p.add_argument("--port", help="COM5, /dev/ttyUSB0 ...")
@@ -807,6 +928,8 @@ def main():
     TABLE = -a.drop
     if a.port and a.cmd in ("draw", "square", "plan"):
         load_tune(not a.raw)
+        global SMOOTH
+        SMOOTH = a.smooth
     if a.cmd in ("link", "health", "tune", "stress", "read", "watch", "jog", "release") and not a.port:
         sys.exit("This one needs the arm: add --port")
     if a.tool == "pen" and a.payload:
